@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kayıt Ol | Smart Tesisat</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+    <main class="register-container">
+        
+        <div class="register-left">
+            <a href="index.html" class="register-logo">
+                Smart<span>Tesisat</span>
+            </a>
+
+            <div class="register-intro">
+                
+                <div class="register-illustration">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <h2>Smart Tesisat ailesine katılın.</h2>
+
+                <p>
+                    Tesisat hizmetlerinde yeni bir deneyime adım atın.
+                </p>
+            </div>
+
+            <ul class="register-benefits">
+
+                <li>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Kolay ve hızlı kayıt
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Onaylı tesisat ustaları
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Şeffaf teklif sistemi
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-circle-check"></i>
+                    Dijital hizmet yönetimi
+                </li>
+            </ul>
+
+            <p class="register-copyright">
+                &copy; 2026 Smart Tesisat
+            </p>
+        </div>
+
+        <div class="register-right">
+
+            <a href="index.html" class="back-home">
+                <i class="fa-solid fa-arrow-left"></i>
+                Ana sayfaya dön
+            </a>
+
+            <div class="register-form-wrapper">
+
+                <h1>Hesap oluştur</h1>
+                <p>Smart Tesisat'a katılmak için kayıt olun.</p>
+
+                <form id="registerForm">
+
+                    <div class="role-selection">
+
+                        <h3>Hesap Türünüzü Seçin</h3>
+
+                        <div class="role-options">
+
+                            <label class="role-card">
+
+                                <input type="radio"
+                                       name="role"
+                                       value="customer"
+                                       checked>
+                                
+                                <i class="fa-solid fa-user"></i>
+                                
+                                <span>Müşteri</span>
+                                <small>Hizmet almak istiyorum</small>
+                            </label>
+
+                            <label class="role-card">
+
+                                <input type="radio"
+                                       name="role"
+                                       value="technician">
+                                      
+                                <i class="fa-solid fa-wrench"></i>
+                                
+                                <span>Usta</span>
+                                <small>Hizmet vermek istiyorum</small>
+                            </label>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="fullName">Ad Soyad</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-user"></i>
+
+                            <input type="text"
+                                   id="fullName"
+                                   name="fullName"
+                                   placeholder="Adınız ve soyadınız"
+                                   autocomplete="name"
+                                   required>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">E-posta</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   placeholder="E-posta adresiniz"
+                                   autocomplete="email"
+                                   required>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="phone">Telefon Numarası</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-phone"></i>
+
+                            <input type="tel"
+                                   id="phone"
+                                   name="phone"
+                                   placeholder="05XX XXX XX XX"
+                                   autocomplete="tel"
+                                   required>
+                        </div>
+                    </div>
+
+
+                    <div class="technician-fields" id="technicianFields">
+                        <div class="form-group">
+
+                            <label for="specialty">Uzmanlık Alanı</label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-wrench"></i>
+
+                                <select id="specialty" name="specialty">
+                                    <option value="">Uzmanlık alanınızı seçin</option>
+                                    <option value="water">Su Tesisatı</option>
+                                    <option value="drain">Tıkanıklık Açma</option>
+                                    <option value="heating">Isıtma Sistemleri</option>
+                                    <option value="bathroom">Banyo Tesisatı</option>
+                                    <option value="kitchen">Mutfak Tesisatı</option>
+                                    <option value="emergency">Acil Tesisat</option>
+                                </select>
+                            </div>
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="experience">Mesleki Deneyim Yılı</label>
+
+                            <div class="input-wrapper">
+
+                                <i class="fa-solid fa-briefcase"></i>
+
+                                <input type="number"
+                                       id="experience"
+                                       name="experience"
+                                       placeholder="Deneyim yılınızı girin"
+                                       min="0"
+                                       max="70">
+                            </div>
+                        </div>
+
+                        <div class="approval-notice">
+
+                            <i class="fa-solid fa-circle-info"></i>
+
+                            <p>
+                                Usta başvurunuz yönetici tarafından incelenecektir.
+                                Onaylandıktan sonra hizmet taleplerine teklif verebilirsiniz.
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="password">Şifre</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input type="password"
+                                   id="password"
+                                   name="password"
+                                   placeholder="Şifrenizi oluşturun"
+                                   autocomplete="new-password"
+                                   minlength="8"
+                                   required>
+
+                            <button type="button"
+                                    class="toggle-password"
+                                    aria-label="Şifreyi göster">
+                                  <i class="fa-solid fa-eye"></i>
+                                </button>
+                                        
+                        </div>
+
+                        <small class="password-hint">
+                            Şifreniz en az 8 karakter olmalıdır.
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="confirmPassword">Şifre Tekrar</label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input type="password"
+                                   id="confirmPassword"
+                                   name="confirmPassword"
+                                   placeholder="Şifrenizi tekrar girin"
+                                   autocomplete="new-password"
+                                   minlength="8"
+                                   required>
+
+                            <button type="button"
+                                    class="toggle-password"
+                                    aria-label="Şifre tekrarını göster">
+                                  <i class="fa-solid fa-eye"></i>
+                                </button>       
+                        </div>
+
+                        <small class="password-error" id="passwordError"></small>
+                    </div>
+
+
+                    <div class="terms-group">
+
+                        <label class="terms-label">
+
+                            <input type="checkbox"
+                                   id="terms"
+                                   name="terms"
+                                   required>
+
+                            <span>
+                                <a href="#">Kullanım Koşulları</a>
+                                ve
+                                <a href="#">Gizlilik Politikası</a>
+                                metinlerini okudum ve kabul ediyorum.
+                            </span>       
+                        </label>
+                    </div>
+
+
+                    <button type="submit"
+                            class="register-submit"
+                            id="registerSubmit">
+                        
+                        <span>Kayıt Ol</span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <p class="login-text">
+                    Zaten hesabınız var mı?
+                    <a href="login.html" >Giriş Yap</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+
+
+    <script src="register.js"></script>
+</body>
+</html>

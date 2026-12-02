@@ -1,0 +1,311 @@
+/* Genel Ayarlar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fb;
+    color: #172554;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Giriş Sayfası Yerleşimi */
+.login-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+.login-left {
+    background: linear-gradient(135deg, #172554, #1d4ed8);
+    color: #ffffff;
+    padding: 50px 10%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.login-right {
+    background-color: #ffffff;
+    padding: 50px 10%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+
+/* Logo Tasarımı */
+.login-logo {
+    font-size: 32px;
+    font-weight: 800;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.login-logo span {
+    color: #60a5fa;
+}
+
+.login-illustration {
+    width: 180px;
+    height: 180px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 85px;
+    color: #93c5fd;
+    margin: 0 auto 35px;
+}
+
+.login-intro {
+    margin: 40px 0;
+}
+
+.login-intro h2 {
+    font-size: 38px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.login-intro p {
+    font-size: 18px;
+    color: #bfdbfe;
+    line-height: 1.8;
+}
+
+.login-benefits {
+    list-style: none;
+    margin-bottom: 35px;
+}
+
+.login-benefits li {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.login-benefits i {
+    color: #93c5fd;
+    font-size: 20px;
+}
+
+.login-copyright {
+    font-size: 14px;
+    color: #bfdbfe;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 20px;
+}
+
+/* Giriş formunun tasarımı */
+/* Ana Sayfaya Dönüş */
+.back-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 40px;
+    transition: 0.3s;
+}
+
+.back-home:hover {
+    color: #2563eb;
+}
+
+.login-form-wrapper{
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.login-form-wrapper h1 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #172554;
+    margin-bottom: 8px;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background-color: #ffffff;
+    transition: 0.3s;
+}
+
+.input-wrapper > i {
+    color: #94a3b8;
+    font-size: 17px;
+}
+
+.input-wrapper input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 16px;
+    font-family: inherit;
+    color: #172554;
+}
+
+.input-wrapper:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.input-wrapper:focus-within > i {
+    color: #2563eb;
+}
+
+.toggle-password {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 17px;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.toggle-password:hover {
+    color: #2563eb;
+}
+
+.form-options {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 25px;
+}
+
+.forgot-password {
+    text-decoration: none;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+.login-submit {
+    width: 100%;
+    padding: 16px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    transition: 0.3s;
+}
+
+.login-submit:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+}
+
+.login-form-wrapper .register-text {
+    text-align: center;
+    font-size: 15px;
+    color: #64748b;
+    margin-top: 30px;
+    margin-bottom: 0;
+}
+
+.register-text a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.register-text a:hover {
+    text-decoration: underline;
+}
+
+
+/* Giriş Sayfası - Responsive */
+@media (max-width: 900px) {
+
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .login-left {
+        display: none;
+    }
+
+    .login-right {
+        min-height: 100vh;
+        padding: 40px 6%;
+    }
+
+    .login-form-wrapper {
+        max-width: 450px;
+    }
+
+    .login-form-wrapper h1 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .login-right {
+        padding: 30px 5%;
+    }
+
+    .login-form-wrapper h1 {
+        font-size: 28px;
+    }
+
+    .back-home {
+        margin-bottom: 35px;
+    }
+
+    .input-wrapper {
+        padding: 12px 14px;
+    }
+
+    .login-submit {
+        font-size: 16px;
+    }
+}

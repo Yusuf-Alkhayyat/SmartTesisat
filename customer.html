@@ -1,0 +1,3384 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Müşteri Paneli | Smart Tesisat</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="customer.css">
+
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+
+                <a href="index.html" class="sidebar-logo">
+                    Smart<span>Tesisat</span>
+                </a>
+
+                <p>Müşteri Paneli</p>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <p class="menu-title">ANA MENÜ</p>
+
+                <a href="#overview" class="nav-item active" data-section="overview">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Genel Bakış</span>
+                </a>
+
+                <a href="#create-request" class="nav-item" data-section="create-request">
+                    <i class="fa-solid fa-circle-plus"></i>
+                    <span>Talep Oluştur</span>
+                </a>
+
+                <a href="#requests" class="nav-item" data-section="requests">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <span>Taleplerim</span>
+                </a>
+
+                <a href="#offers" class="nav-item" data-section="offers">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                    <span>Gelen Teklifler</span>
+                </a>
+
+                <a href="#appointments" class="nav-item" data-section="appointments">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Randevularım</span>
+                </a>
+
+                <a href="#reviews" class="nav-item" data-section="reviews">
+                    <i class="fa-solid fa-star"></i>
+                    <span>Değerlendirmeler</span>
+                </a>
+            </nav>
+
+
+            <nav class="sidebar-nav">
+
+                <p class="menu-title">HESABIM</p>
+
+                <a href="#profile" class="nav-item" data-section="profile">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Profilim</span>
+                </a>
+
+                <button type="button" class="nav-item logout-btn" id="logoutBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Çıkış Yap</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>&copy; 2026 Smart Tesisat</p>
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <div class="main-area">
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Menüyü aç"
+                        aria-expanded="false">
+
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <h1 id="pageTitle">Genel Bakış</h1>
+                </div>
+
+                <div class="topbar-right">
+
+                    <button type="button" class="notification-btn" id="notificationBtn" aria-label="Bildirimler">
+
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="notification-count">3</span>
+                    </button>
+
+                    <div class="notification-panel" id="notificationPanel">
+
+                        <div class="notification-header">
+
+                            <h3>Bildirimler</h3>
+
+                            <button type="button" class="mark-read-btn" id="markReadBtn">
+
+                                Tümünü okundu işaretle
+
+                            </button>
+
+                        </div>
+
+                        <div class="notification-list">
+
+                            <div class="notification-item unread">
+
+                                <div class="notification-icon blue">
+                                    <i class="fa-solid fa-envelope-open-text"></i>
+                                </div>
+
+                                <div class="notification-text">
+
+                                    <h4>Yeni teklif aldınız!</h4>
+
+                                    <p>Su kaçağı tamiri talebinize yeni bir teklif geldi.</p>
+
+                                    <small>5 dakika önce</small>
+
+                                </div>
+
+                                <span class="unread-dot"></span>
+
+                            </div>
+
+                            <div class="notification-item unread">
+
+                                <div class="notification-icon green">
+                                    <i class="fa-solid fa-calendar-check"></i>
+                                </div>
+
+                                <div class="notification-text">
+
+                                    <h4>Randevunuz onaylandı</h4>
+
+                                    <p>Mutfak tesisatı randevunuz onaylandı.</p>
+
+                                    <small>30 dakika önce</small>
+
+                                </div>
+
+                                <span class="unread-dot"></span>
+
+                            </div>
+
+                            <div class="notification-item unread">
+
+                                <div class="notification-icon orange">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </div>
+
+                                <div class="notification-text">
+
+                                    <h4>Hizmetiniz tamamlandı</h4>
+
+                                    <p>Aldığınız hizmeti değerlendirebilirsiniz.</p>
+
+                                    <small>2 saat önce</small>
+
+                                </div>
+
+                                <span class="unread-dot"></span>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="user-profile">
+
+                        <div class="user-avatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <div class="user-info">
+
+                            <span class="user-name" id="userName">
+                                Örnek Kullanıcı
+                            </span>
+
+                            <small class="user-role">Müşteri</small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="dashboard-content">
+
+                <section class="dashboard-section active" id="overview">
+
+                    <div class="welcome-banner">
+
+                        <div class="welcome-content">
+
+                            <span class="welcome-badge">
+                                SMART TESİSAT MÜŞTERİ PANELİ
+                            </span>
+
+                            <h2>Hoş geldiniz,
+                                <span id="welcomeName">Örnek Kullanıcı</span>!
+                            </h2>
+
+                            <p>
+                                Tesisat ihtiyaçlarınızı kolayca yönetin,
+                                güvenilir ustalardan teklifler alın ve
+                                hizmet süreçlerinizi takip edin.
+                            </p>
+
+                            <button type="button" class="new-request-btn" data-section="create-request">
+
+                                <i class="fa-solid fa-plus"></i>
+                                Yeni Talep Oluştur
+                            </button>
+                        </div>
+
+                        <div class="welcome-visual">
+
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                    </div>
+
+
+                    <div class="stats-grid">
+
+                        <div class="stat-card">
+
+                            <div class="stat-icon blue">
+                                <i class="fa-solid fa-clipboard-list"></i>
+                            </div>
+
+                            <div class="stat-info">
+                                <p>Toplam Talep</p>
+                                <h3 id="totalRequests">8</h3>
+                                <small>Tüm hizmet talepleriniz</small>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+
+                            <div class="stat-icon orange">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+
+                            <div class="stat-info">
+                                <p>Aktif Talep</p>
+                                <h3 id="activeRequests">2</h3>
+                                <small>Devam eden talepleriniz</small>
+                            </div>
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <div class="stat-icon purple">
+                                <i class="fa-solid fa-envelope-open-text"></i>
+                            </div>
+
+                            <div class="stat-info">
+                                <p>Gelen Teklifler</p>
+                                <h3 id="totalOffers">5</h3>
+                                <small>Ustalardan gelen teklifler</small>
+                            </div>
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <div class="stat-icon green">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+
+                            <div class="stat-info">
+                                <p>Tamamlanan</p>
+                                <h3 id="completedRequests">6</h3>
+                                <small>Tamamlanan hizmetler</small>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="recent-requests">
+
+                        <div class="section-header">
+
+                            <div>
+                                <h2>Son Hizmet Taleplerim</h2>
+                                <p>En son oluşturduğunuz hizmet talepleri.</p>
+                            </div>
+
+                            <button type="button" class="view-all-btn" data-section="requests">
+
+                                Tümünü Gör
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+
+                        <div class="table-wrapper">
+
+                            <table class="requests-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Talep No</th>
+                                        <th>Hizmet</th>
+                                        <th>Tarih</th>
+                                        <th>Durum</th>
+                                        <th>Teklifler</th>
+                                        <th>İşlem</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr>
+                                        <td>#TL001</td>
+                                        <td>Su kaçağı Tamiri</td>
+                                        <td>28.11.2026</td>
+
+                                        <td>
+                                            <span class="status-badge pending">
+                                                Teklif Bekliyor
+                                            </span>
+                                        </td>
+
+                                        <td>3 Teklif</td>
+
+                                        <td>
+                                            <button type="button" class="detail-btn">
+                                                Detay
+                                            </button>
+                                        </td>
+                                    </tr>
+
+
+                                    <tr>
+
+                                        <td>#TL002</td>
+                                        <td>Mutfak Tesisatı</td>
+                                        <td>26.11.2026</td>
+
+                                        <td>
+                                            <span class="status-badge in-progress">
+                                                Devam Ediyor
+                                            </span>
+                                        </td>
+
+                                        <td>2 Teklif</td>
+
+                                        <td>
+                                            <button type="button" class="detail-btn">
+                                                Detay
+                                            </button>
+                                        </td>
+
+                                    </tr>
+
+
+                                    <tr>
+
+                                        <td>#TL003</td>
+                                        <td>Tıkanıklık Açma</td>
+                                        <td>22.11.2026</td>
+
+                                        <td>
+                                            <span class="status-badge completed">
+                                                Tamamlandı
+                                            </span>
+                                        </td>
+
+                                        <td>4 Teklif</td>
+
+                                        <td>
+                                            <button type="button" class="detail-btn">
+                                                Detay
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+
+                <section class="dashboard-section" id="create-request">
+
+                    <div class="request-form-container">
+                        <div class="request-form-header">
+
+                            <div class="request-header-icon">
+                                <i class="fa-solid fa-clipboard-list"></i>
+                            </div>
+
+                            <div class="request-header-text">
+
+                                <h2>Yeni Hizmet Talebi</h2>
+
+                                <p>
+                                    Tesisat ihtiyacınızı bize anlatın,
+                                    uygun ustalardan teklifler alın.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <form id="requestForm">
+                            <div class="form-group">
+
+                                <label for="serviceCategory">
+                                    Hizmet Kategorisi
+                                    <span class="required-star">*</span>
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="fa-solid fa-wrench"></i>
+
+                                    <select id="serviceCategory" name="category" required>
+
+                                        <option value="">Hizmet kategorisini seçiniz</option>
+                                        <option value="water">Su Tesisatı</option>
+                                        <option value="drain">Tıkanıklık Açma</option>
+                                        <option value="heating">Isıtma Sistemleri</option>
+                                        <option value="bathroom">Banyo Tesisatı</option>
+                                        <option value="kitchen">Mutfak Tesisatı</option>
+                                        <option value="emergency">Acil Tesisat</option>
+
+                                    </select>
+                                </div>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="requestTitle">
+                                    Talep Başlığı
+                                    <span class="required-star">*</span>
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="fa-solid fa-file-lines"></i>
+
+                                    <input type="text" id="requestTitle" name="title"
+                                        placeholder="Örn: Mutfakta su kaçağı var" minlength="5" maxlength="100"
+                                        required>
+
+                                </div>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="requestDescription">
+                                    Talep Açıklaması
+                                    <span class="required-star">*</span>
+                                </label>
+
+                                <textarea id="requestDescription" name="description"
+                                    placeholder="Yaşadığınız tesisat sorununu detaylı olarak açıklayın..." rows="5"
+                                    minlength="20" maxlength="1000" required></textarea>
+
+                                <div class="character-counter">
+
+                                    <span>En az 20 karakter yazınız.</span>
+
+                                    <span id="descriptionCount">0 / 1000</span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="serviceAddress">
+                                    Hizmet Adresi
+                                    <span class="required-star">*</span>
+                                </label>
+
+                                <textarea id="serviceAddress" name="address"
+                                    placeholder="Mahalle, sokak, bina no, daire no, ilçe ve il bilgilerini giriniz."
+                                    rows="3" minlength="10" maxlength="300" required></textarea>
+
+                                <small class="field-hint">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    Hizmet almak istediğiniz adresi eksiksiz belirtiniz.
+                                </small>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="requestPhoto">
+                                    Soruna Ait Fotoğraf
+                                    <span class="optional-text">(İsteğe bağlı)</span>
+                                </label>
+
+                                <label class="upload-area" for="requestPhoto">
+
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                                    <h3>Fotoğraf Yükle</h3>
+
+                                    <p>Fotoğraf seçmek için tıklayın.</p>
+
+                                    <small>JPG, JPEG, PNG — Maksimum 5 MB</small>
+
+                                </label>
+
+                                <input type="file" id="requestPhoto" name="photo" accept="image/jpeg,image/png"
+                                    class="file-input">
+
+                                <div class="photo-preview" id="photoPreview">
+
+                                    <img id="previewImage" alt="Yüklenen fotoğrafın önizlemesi">
+
+                                    <button type="button" class="remove-photo-btn" id="removePhotoBtn"
+                                        aria-label="Fotoğrafı kaldır">
+
+                                        <i class="fa-solid fa-xmark"></i>
+
+                                    </button>
+
+                                </div>
+
+                                <small class="upload-error" id="uploadError"></small>
+                            </div>
+
+                            <div class="request-notice">
+
+                                <i class="fa-solid fa-circle-info"></i>
+
+                                <div>
+
+                                    <h4>Talebiniz Nasıl İşleme Alınır?</h4>
+
+                                    <p>
+                                        Oluşturduğunuz hizmet talebi, ilgili uzmanlık
+                                        alanına sahip onaylı ustalara gösterilecektir.
+                                        Gelen teklifleri karşılaştırarak size uygun
+                                        ustayı seçebilirsiniz.
+                                    </p>
+
+                                </div>
+                            </div>
+
+                            <div class="request-form-actions">
+
+                                <button type="reset" class="clear-form-btn">
+
+                                    <i class="fa-solid fa-rotate-left"></i>
+
+                                    Formu Temizle
+
+                                </button>
+
+                                <button type="submit" class="submit-request-btn">
+
+                                    <i class="fa-solid fa-paper-plane"></i>
+
+                                    Talebi Oluştur
+
+                                </button>
+
+                            </div>
+
+
+                        </form>
+                    </div>
+                </section>
+
+                <section class="dashboard-section" id="requests">
+
+                    <div class="requests-container">
+
+                        <div class="requests-header">
+
+                            <div>
+                                <h2>Taleplerim</h2>
+
+                                <p>
+                                    Oluşturduğunuz hizmet taleplerini görüntüleyin ve yönetin.
+                                </p>
+                            </div>
+
+                            <button type="button" class="add-request-btn" data-section="create-request">
+
+                                <i class="fa-solid fa-plus"></i>
+                                Yeni Talep Oluştur
+                            </button>
+
+                        </div>
+
+                        <div class="requests-toolbar">
+
+                            <div class="request-search">
+
+                                <i class="fa-solid fa-magnifiying-glass"></i>
+
+                                <input type="search" id="requestSearch"
+                                    placeholder="Talep başlığı veya numarası ile ara..."
+                                    aria-label="Hizmet taleplerinde ara">
+                            </div>
+
+                            <div class="request-filters">
+
+                                <button type="button" class="filter-btn active" data-filter="all">
+                                    Tümü
+                                </button>
+
+                                <button type="button" class="filter-btn" data-filter="pending">
+                                    Teklif Bekliyor
+                                </button>
+
+                                <button type="button" class="filter-btn" data-filter="in-progress">
+                                    Devam Ediyor
+                                </button>
+
+                                <button type="button" class="filter-btn" data-filter="completed">
+                                    Tamamlandı
+                                </button>
+
+                                <button type="button" class="filter-btn" data-filter="cancelled">
+                                    İptal Edildi
+                                </button>
+                            </div>
+
+                            <div class="requests-toolbar-bottom">
+
+                                <p id="requestResultCount">
+                                    3 talep bulundu
+                                </p>
+
+                                <div class="request-sort">
+
+                                    <label for="requestSort">Sırala:</label>
+
+                                    <select id="requestSort">
+
+                                        <option value="newest">En Yeni</option>
+
+                                        <option value="oldest">En Eski</option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="request-list" id="requestList">
+
+                            <article class="request-card" data-status="pending" data-date="2026-11-28" data-id="TL001">
+
+                                <div class="request-card-header">
+
+                                    <div class="request-card-icon">
+                                        <i class="fa-solid fa-droplet"></i>
+                                    </div>
+
+                                    <div class="request-card-info">
+
+                                        <small>#TL001</small>
+
+                                        <h3>Su Kaçağı Tamiri</h3>
+
+                                        <p>Su Tesisatı</p>
+
+                                    </div>
+
+                                    <span class="status-badge pending">
+                                        Teklif Bekliyor
+                                    </span>
+
+                                </div>
+
+                                <div class="request-card-description">
+
+                                    <p>
+                                        Mutfak lavabosunun altındaki borudan
+                                        su sızıyor. Tamir edilmesi gerekiyor.
+                                    </p>
+
+                                </div>
+
+                                <div class="request-card-footer">
+
+                                    <div class="request-meta">
+
+                                        <span>
+                                            <i class="fa-solid fa-calendar-days"></i>
+                                            28.11.2026
+                                        </span>
+
+                                        <span>
+                                            <i class="fa-solid fa-envelope"></i>
+                                            3 Teklif
+                                        </span>
+
+                                    </div>
+
+                                    <button type="button" class="request-detail-btn" data-request-id="TL001">
+
+                                        Detayları Gör
+
+                                        <i class="fa-solid fa-arrow-right"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </article>
+
+                            <article class="request-card" data-status="in-progress" data-date="2026-11-26"
+                                data-id="TL002">
+
+                                <div class="request-card-header">
+
+                                    <div class="request-card-icon">
+                                        <i class="fa-solid fa-wrench"></i>
+                                    </div>
+
+                                    <div class="request-card-info">
+
+                                        <small>#TL002</small>
+
+                                        <h3>Mutfak Tesisatı</h3>
+
+                                        <p>Mutfak Tesisatı</p>
+
+                                    </div>
+
+                                    <span class="status-badge in-progress">
+                                        Devam Ediyor
+                                    </span>
+
+                                </div>
+
+                                <div class="request-card-description">
+
+                                    <p>
+                                        Mutfak tesisatının yenilenmesi ve
+                                        lavabo bağlantılarının değiştirilmesi.
+                                    </p>
+
+                                </div>
+
+                                <div class="request-card-footer">
+
+                                    <div class="request-meta">
+
+                                        <span>
+                                            <i class="fa-solid fa-calendar-days"></i>
+                                            26.11.2026
+                                        </span>
+
+                                        <span>
+                                            <i class="fa-solid fa-envelope"></i>
+                                            2 Teklif
+                                        </span>
+
+                                    </div>
+
+                                    <button type="button" class="request-detail-btn" data-request-id="TL002">
+
+                                        Detayları Gör
+
+                                        <i class="fa-solid fa-arrow-right"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </article>
+
+                            <article class="request-card" data-status="completed" data-date="2026-11-22"
+                                data-id="TL003">
+
+                                <div class="request-card-header">
+
+                                    <div class="request-card-icon">
+                                        <i class="fa-solid fa-faucet"></i>
+                                    </div>
+
+                                    <div class="request-card-info">
+
+                                        <small>#TL003</small>
+
+                                        <h3>Tıkanıklık Açma</h3>
+
+                                        <p>Tıkanıklık Açma</p>
+
+                                    </div>
+
+                                    <span class="status-badge completed">
+                                        Tamamlandı
+                                    </span>
+
+                                </div>
+
+                                <div class="request-card-description">
+
+                                    <p>
+                                        Banyo giderinde oluşan tıkanıklığın
+                                        giderilmesi gerekiyor.
+                                    </p>
+
+                                </div>
+
+                                <div class="request-card-footer">
+
+                                    <div class="request-meta">
+
+                                        <span>
+                                            <i class="fa-solid fa-calendar-days"></i>
+                                            22.11.2026
+                                        </span>
+
+                                        <span>
+                                            <i class="fa-solid fa-envelope"></i>
+                                            4 Teklif
+                                        </span>
+
+                                    </div>
+
+                                    <button type="button" class="request-detail-btn" data-request-id="TL003">
+
+                                        Detayları Gör
+
+                                        <i class="fa-solid fa-arrow-right"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </article>
+
+
+                            <div class="empty-requests" id="emptyRequests" hidden>
+
+                                <i class="fa-solid fa-folder-open"></i>
+
+                                <h3>Talep Bulunamadı</h3>
+
+                                <p>
+                                    Arama kriterlerinize uygun hizmet talebi bulunamadı.
+                                </p>
+
+                                <button type="button" class="reset-filter-btn" id="resetFilterBtn">
+
+                                    Filtreleri Temizle
+
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="dashboard-section" id="offers">
+
+                    <div class="offers-container">
+
+                        <!-- Sayfa Başlığı -->
+
+                        <div class="offers-header">
+
+                            <div>
+                                <h2>Gelen Teklifler</h2>
+
+                                <p>
+                                    Ustalardan gelen teklifleri inceleyin,
+                                    karşılaştırın ve size uygun teklifi seçin.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Teklif İstatistikleri -->
+
+
+                        <div class="offer-stats">
+
+                            <!-- Toplam Teklif -->
+
+                            <div class="offer-stat-card">
+
+                                <div class="offer-stat-icon blue">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+
+                                <div class="offer-stat-info">
+
+                                    <p>Toplam Teklif</p>
+
+                                    <h3 id="totalOfferCount">3</h3>
+
+                                    <small>Gelen tüm teklifler</small>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Bekleyen Teklif -->
+
+                            <div class="offer-stat-card">
+
+                                <div class="offer-stat-icon orange">
+                                    <i class="fa-solid fa-clock"></i>
+                                </div>
+
+                                <div class="offer-stat-info">
+
+                                    <p>Bekleyen Teklif</p>
+
+                                    <h3 id="pendingOfferCount">3</h3>
+
+                                    <small>Kararınızı bekliyor</small>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Kabul Edilen Teklif -->
+
+                            <div class="offer-stat-card">
+
+                                <div class="offer-stat-icon green">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </div>
+
+                                <div class="offer-stat-info">
+
+                                    <p>Kabul Edilen</p>
+
+                                    <h3 id="acceptedOfferCount">0</h3>
+
+                                    <small>Onayladığınız teklifler</small>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Reddedilen Teklif -->
+
+                            <div class="offer-stat-card">
+
+                                <div class="offer-stat-icon red">
+                                    <i class="fa-solid fa-circle-xmark"></i>
+                                </div>
+
+                                <div class="offer-stat-info">
+
+                                    <p>Reddedilen</p>
+
+                                    <h3 id="rejectedOfferCount">0</h3>
+
+                                    <small>Reddedilen teklifler</small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Arama ve Filtreleme Alanı -->
+
+                        <div class="offers-toolbar">
+
+                            <div class="offer-search">
+
+                                <i class="fa-solid fa-magnifying-glass"></i>
+
+                                <input type="search" id="offerSearch"
+                                    placeholder="Usta adı veya talep numarası ile ara..." aria-label="Tekliflerde ara">
+
+                            </div>
+
+                            <div class="offer-request-filter">
+
+                                <label for="offerRequestFilter">
+                                    Hizmet Talebi
+                                </label>
+
+                                <select id="offerRequestFilter">
+
+                                    <option value="all">
+                                        Tüm Hizmet Talepleri
+                                    </option>
+
+                                    <option value="TL001">
+                                        #TL001 - Su Kaçağı Tamiri
+                                    </option>
+
+                                    <option value="TL002">
+                                        #TL002 - Mutfak Tesisatı
+                                    </option>
+
+                                    <option value="TL003">
+                                        #TL003 - Tıkanıklık Açma
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="offer-filters">
+
+                                <button type="button" class="offer-filter-btn active" data-offer-filter="all">
+                                    Tümü
+                                </button>
+
+                                <button type="button" class="offer-filter-btn" data-offer-filter="pending">
+                                    Bekleyen
+                                </button>
+
+                                <button type="button" class="offer-filter-btn" data-offer-filter="accepted">
+                                    Kabul Edilen
+                                </button>
+
+                                <button type="button" class="offer-filter-btn" data-offer-filter="rejected">
+                                    Reddedilen
+                                </button>
+
+                            </div>
+
+                            <div class="offers-toolbar-bottom">
+
+                                <p id="offerResultCount" aria-live="polite">
+                                    3 teklif bulundu
+                                </p>
+
+                                <div class="offer-sort">
+
+                                    <label for="offerSort">Sırala:</label>
+
+                                    <select id="offerSort">
+
+                                        <option value="newest">
+                                            En Yeni
+                                        </option>
+
+                                        <option value="oldest">
+                                            En Eski
+                                        </option>
+
+                                        <option value="price-low">
+                                            En Düşük Fiyat
+                                        </option>
+
+                                        <option value="price-high">
+                                            En Yüksek Fiyat
+                                        </option>
+
+                                        <option value="rating-high">
+                                            En Yüksek Puan
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                        <!-- Teklif Kartları -->
+
+                        <div class="offer-list" id="offerList">
+
+                            <article class="offer-card" data-offer-id="TF001" data-request-id="TL001"
+                                data-status="pending" data-price="850" data-rating="4.9"
+                                data-date="2026-11-30T10:00:00">
+
+                                <!-- Talep Bilgisi -->
+
+                                <div class="offer-card-top">
+
+                                    <span class="offer-request-id">
+                                        <i class="fa-solid fa-clipboard-list"></i>
+                                        #TL001 - Su Kaçağı Tamiri
+                                    </span>
+
+                                    <span class="offer-status pending">
+                                        Bekliyor
+                                    </span>
+
+                                </div>
+
+
+                                <!-- Usta Bilgileri -->
+
+                                <div class="offer-card-header">
+
+                                    <div class="technician-avatar">
+                                        AY
+                                    </div>
+
+                                    <div class="technician-info">
+
+                                        <h3>
+                                            Ahmet Yılmaz
+                                            <i class="fa-solid fa-circle-check verified-icon" title="Onaylı Usta"
+                                                aria-label="Onaylı Usta"></i>
+                                        </h3>
+
+                                        <p>Su Tesisatı Uzmanı</p>
+
+                                        <div class="technician-rating">
+
+                                            <i class="fa-solid fa-star"></i>
+
+                                            <strong>4.9</strong>
+
+                                            <span>(38 değerlendirme)</span>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- Teklif Fiyatı -->
+
+                                    <div class="offer-price">
+
+                                        <small>Teklif Tutarı</small>
+
+                                        <h3>850 ₺</h3>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Deneyim ve Süre Bilgileri -->
+
+                                <div class="offer-meta">
+
+                                    <span>
+                                        <i class="fa-solid fa-briefcase"></i>
+                                        12 yıl deneyim
+                                    </span>
+
+                                    <span>
+                                        <i class="fa-solid fa-clock"></i>
+                                        1-2 saat
+                                    </span>
+
+                                    <span>
+                                        <i class="fa-solid fa-calendar-days"></i>
+                                        30.11.2026
+                                    </span>
+
+                                </div>
+
+
+                                <!-- Ustanın Mesajı -->
+
+                                <div class="offer-message">
+
+                                    <h4>
+                                        <i class="fa-solid fa-comment-dots"></i>
+                                        Ustanın Mesajı
+                                    </h4>
+
+                                    <p>
+                                        Su kaçağını tespit edip gerekli boru
+                                        bağlantılarını onarabilirim.
+                                    </p>
+
+                                </div>
+
+
+                                <!-- İşlem Butonları -->
+
+                                <div class="offer-card-actions">
+
+                                    <button type="button" class="reject-offer-btn" data-offer-id="TF001">
+
+                                        <i class="fa-solid fa-xmark"></i>
+                                        Reddet
+
+                                    </button>
+
+                                    <button type="button" class="accept-offer-btn" data-offer-id="TF001">
+
+                                        <i class="fa-solid fa-check"></i>
+                                        Teklifi Kabul Et
+
+                                    </button>
+
+                                </div>
+
+                            </article>
+
+
+                            <article class="offer-card" data-offer-id="TF002" data-request-id="TL001"
+                                data-status="pending" data-price="750" data-rating="4.7"
+                                data-date="2026-11-29T14:00:00">
+
+                                <!-- Talep Bilgisi -->
+
+                                <div class="offer-card-top">
+
+                                    <span class="offer-request-id">
+                                        <i class="fa-solid fa-clipboard-list"></i>
+                                        #TL001 - Su Kaçağı Tamiri
+                                    </span>
+
+                                    <span class="offer-status pending">
+                                        Bekliyor
+                                    </span>
+
+                                </div>
+
+
+                                <!-- Usta Bilgileri -->
+
+                                <div class="offer-card-header">
+
+                                    <div class="technician-avatar">
+                                        MD
+                                    </div>
+
+                                    <div class="technician-info">
+
+                                        <h3>
+                                            Mehmet Demir
+                                            <i class="fa-solid fa-circle-check verified-icon" title="Onaylı Usta"
+                                                aria-label="Onaylı Usta"></i>
+                                        </h3>
+
+                                        <p>Tesisat Ustası</p>
+
+                                        <div class="technician-rating">
+
+                                            <i class="fa-solid fa-star"></i>
+
+                                            <strong>4.7</strong>
+
+                                            <span>(26 değerlendirme)</span>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- Teklif Fiyatı -->
+
+                                    <div class="offer-price">
+
+                                        <small>Teklif Tutarı</small>
+
+                                        <h3>750 ₺</h3>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Deneyim ve Süre Bilgileri -->
+
+                                <div class="offer-meta">
+
+                                    <span>
+                                        <i class="fa-solid fa-briefcase"></i>
+                                        8 yıl deneyim
+                                    </span>
+
+                                    <span>
+                                        <i class="fa-solid fa-clock"></i>
+                                        2 saat
+                                    </span>
+
+                                    <span>
+                                        <i class="fa-solid fa-calendar-days"></i>
+                                        29.11.2026
+                                    </span>
+
+                                </div>
+
+
+                                <!-- Ustanın Mesajı -->
+
+                                <div class="offer-message">
+
+                                    <h4>
+                                        <i class="fa-solid fa-comment-dots"></i>
+                                        Ustanın Mesajı
+                                    </h4>
+
+                                    <p>
+                                        Malzeme ve işçilik dahil tesisat sorununu
+                                        giderebilirim.
+                                    </p>
+
+                                </div>
+
+
+                                <!-- İşlem Butonları -->
+
+                                <div class="offer-card-actions">
+
+                                    <button type="button" class="reject-offer-btn" data-offer-id="TF002">
+
+                                        <i class="fa-solid fa-xmark"></i>
+                                        Reddet
+
+                                    </button>
+
+                                    <button type="button" class="accept-offer-btn" data-offer-id="TF002">
+
+                                        <i class="fa-solid fa-check"></i>
+                                        Teklifi Kabul Et
+
+                                    </button>
+
+                                </div>
+
+                            </article>
+
+
+                            <article class="offer-card" data-offer-id="TF003" data-request-id="TL001"
+                                data-status="pending" data-price="950" data-rating="4.8"
+                                data-date="2026-11-28T16:00:00">
+
+                                <!-- Talep Bilgisi -->
+
+                                <div class="offer-card-top">
+
+                                    <span class="offer-request-id">
+                                        <i class="fa-solid fa-clipboard-list"></i>
+                                        #TL001 - Su Kaçağı Tamiri
+                                    </span>
+
+                                    <span class="offer-status pending">
+                                        Bekliyor
+                                    </span>
+
+                                </div>
+
+
+                                <!-- Usta Bilgileri -->
+
+                                <div class="offer-card-header">
+
+                                    <div class="technician-avatar">
+                                        MK
+                                    </div>
+
+                                    <div class="technician-info">
+
+                                        <h3>
+                                            Mustafa Kaya
+                                            <i class="fa-solid fa-circle-check verified-icon" title="Onaylı Usta"
+                                                aria-label="Onaylı Usta"></i>
+                                        </h3>
+
+                                        <p>Su Tesisatı Uzmanı</p>
+
+                                        <div class="technician-rating">
+
+                                            <i class="fa-solid fa-star"></i>
+
+                                            <strong>4.8</strong>
+
+                                            <span>(52 değerlendirme)</span>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- Teklif Fiyatı -->
+
+                                    <div class="offer-price">
+
+                                        <small>Teklif Tutarı</small>
+
+                                        <h3>950 ₺</h3>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Deneyim ve Süre Bilgileri -->
+
+                                <div class="offer-meta">
+
+                                    <span>
+                                        <i class="fa-solid fa-briefcase"></i>
+                                        15 yıl deneyim
+                                    </span>
+
+                                    <span>
+                                        <i class="fa-solid fa-clock"></i>
+                                        1 saat
+                                    </span>
+
+                                    <span>
+                                        <i class="fa-solid fa-calendar-days"></i>
+                                        28.11.2026
+                                    </span>
+
+                                </div>
+
+
+                                <!-- Ustanın Mesajı -->
+
+                                <div class="offer-message">
+
+                                    <h4>
+                                        <i class="fa-solid fa-comment-dots"></i>
+                                        Ustanın Mesajı
+                                    </h4>
+
+                                    <p>
+                                        Tesisat kontrolü ve gerekli parçaların
+                                        değişimi dahildir.
+                                    </p>
+
+                                </div>
+
+
+                                <!-- İşlem Butonları -->
+
+                                <div class="offer-card-actions">
+
+                                    <button type="button" class="reject-offer-btn" data-offer-id="TF003">
+
+                                        <i class="fa-solid fa-xmark"></i>
+                                        Reddet
+
+                                    </button>
+
+                                    <button type="button" class="accept-offer-btn" data-offer-id="TF003">
+
+                                        <i class="fa-solid fa-check"></i>
+                                        Teklifi Kabul Et
+
+                                    </button>
+
+                                </div>
+
+                            </article>
+
+                            <div class="empty-offers" id="emptyOffers" hidden>
+
+                                <i class="fa-solid fa-envelope-open"></i>
+
+                                <h3>Teklif Bulunamadı</h3>
+
+                                <p>
+                                    Arama kriterlerinize uygun teklif bulunamadı.
+                                </p>
+
+                                <button type="button" class="reset-offer-filter-btn" id="resetOfferFilterBtn">
+
+                                    Filtreleri Temizle
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <section class="dashboard-section" id="appointments">
+
+                    <div class="appointments-container">
+
+                        <!-- Sayfa Başlığı -->
+
+                        <div class="appointments-header">
+
+                            <div>
+
+                                <h2>Randevularım</h2>
+
+                                <p>
+                                    Planlanan hizmetlerinizi görüntüleyin
+                                    ve randevularınızı takip edin.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =====================================
+             RANDEVU İSTATİSTİKLERİ
+        ===================================== -->
+
+                        <div class="appointment-stats">
+
+                            <!-- Toplam Randevu -->
+
+                            <div class="appointment-stat-card">
+
+                                <div class="appointment-stat-icon blue">
+
+                                    <i class="fa-solid fa-calendar-days"></i>
+
+                                </div>
+
+                                <div class="appointment-stat-info">
+
+                                    <p>Toplam Randevu</p>
+
+                                    <h3 id="totalAppointmentCount">5</h3>
+
+                                    <small>Tüm randevularınız</small>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Yaklaşan Randevular -->
+
+                            <div class="appointment-stat-card">
+
+                                <div class="appointment-stat-icon orange">
+
+                                    <i class="fa-solid fa-clock"></i>
+
+                                </div>
+
+                                <div class="appointment-stat-info">
+
+                                    <p>Yaklaşan Randevu</p>
+
+                                    <h3 id="upcomingAppointmentCount">2</h3>
+
+                                    <small>Planlanan hizmetler</small>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Tamamlanan Randevular -->
+
+                            <div class="appointment-stat-card">
+
+                                <div class="appointment-stat-icon green">
+
+                                    <i class="fa-solid fa-circle-check"></i>
+
+                                </div>
+
+                                <div class="appointment-stat-info">
+
+                                    <p>Tamamlanan</p>
+
+                                    <h3 id="completedAppointmentCount">2</h3>
+
+                                    <small>Tamamlanan hizmetler</small>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- İptal Edilen Randevular -->
+
+                            <div class="appointment-stat-card">
+
+                                <div class="appointment-stat-icon red">
+
+                                    <i class="fa-solid fa-calendar-xmark"></i>
+
+                                </div>
+
+                                <div class="appointment-stat-info">
+
+                                    <p>İptal Edilen</p>
+
+                                    <h3 id="cancelledAppointmentCount">1</h3>
+
+                                    <small>İptal edilen randevular</small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =====================================
+             ARAMA VE FİLTRELEME ALANI
+        ===================================== -->
+
+                        <div class="appointments-toolbar">
+
+                            <!-- Arama -->
+
+                            <div class="appointment-search">
+
+                                <i class="fa-solid fa-magnifying-glass"></i>
+
+                                <input type="search" id="appointmentSearch"
+                                    placeholder="Hizmet, usta veya randevu numarası ile ara..."
+                                    aria-label="Randevularda ara">
+
+                            </div>
+
+
+                            <!-- Durum Filtreleri -->
+
+                            <div class="appointment-filters">
+
+                                <button type="button" class="appointment-filter-btn active"
+                                    data-appointment-filter="all">
+
+                                    Tümü
+
+                                </button>
+
+                                <button type="button" class="appointment-filter-btn" data-appointment-filter="upcoming">
+
+                                    Yaklaşan
+
+                                </button>
+
+                                <button type="button" class="appointment-filter-btn"
+                                    data-appointment-filter="completed">
+
+                                    Tamamlanan
+
+                                </button>
+
+                                <button type="button" class="appointment-filter-btn"
+                                    data-appointment-filter="cancelled">
+
+                                    İptal Edilen
+
+                                </button>
+
+                            </div>
+
+
+                            <!-- Sonuç Sayısı ve Sıralama -->
+
+                            <div class="appointments-toolbar-bottom">
+
+                                <p id="appointmentResultCount" aria-live="polite">
+
+                                    5 randevu bulundu
+
+                                </p>
+
+                                <div class="appointment-sort">
+
+                                    <label for="appointmentSort">
+
+                                        Sırala:
+
+                                    </label>
+
+                                    <select id="appointmentSort">
+
+                                        <option value="newest">
+                                            En Yeni Tarih
+                                        </option>
+
+                                        <option value="oldest">
+                                            En Eski Tarih
+                                        </option>
+
+                                        <option value="price-low">
+                                            En Düşük Fiyat
+                                        </option>
+
+                                        <option value="price-high">
+                                            En Yüksek Fiyat
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =====================================
+             RANDEVU KARTLARI
+        ===================================== -->
+
+                        <div class="appointment-list" id="appointmentList">
+
+
+                            <!-- 1. RANDEVU KARTI -->
+
+                            <article class="appointment-card" data-appointment-id="RN001" data-request-id="TL001"
+                                data-status="upcoming" data-date="2026-12-02T10:00:00" data-price="850"
+                                data-address="Örnek hizmet adresi">
+
+                                <div class="appointment-card-top">
+
+                                    <span class="appointment-id">
+
+                                        <i class="fa-solid fa-calendar-check"></i>
+
+                                        #RN001
+
+                                    </span>
+
+                                    <span class="appointment-status upcoming">
+
+                                        Onaylandı
+
+                                    </span>
+
+                                </div>
+
+
+                                <div class="appointment-card-header">
+
+                                    <div class="appointment-date-box">
+
+                                        <strong>02</strong>
+
+                                        <span>ARALIK</span>
+
+                                        <small>2026</small>
+
+                                    </div>
+
+                                    <div class="appointment-service-info">
+
+                                        <h3>Su Kaçağı Tamiri</h3>
+
+                                        <p>
+
+                                            <i class="fa-solid fa-user"></i>
+
+                                            Ahmet Yılmaz
+
+                                        </p>
+
+                                        <span class="appointment-time">
+
+                                            <i class="fa-solid fa-clock"></i>
+
+                                            10:00 - 12:00
+
+                                        </span>
+
+                                    </div>
+
+                                    <div class="appointment-price">
+
+                                        <small>Hizmet Tutarı</small>
+
+                                        <h3>850 ₺</h3>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="appointment-description">
+
+                                    <h4>
+
+                                        <i class="fa-solid fa-file-lines"></i>
+
+                                        Hizmet Açıklaması
+
+                                    </h4>
+
+                                    <p>
+                                        Su kaçağının tespit edilmesi ve
+                                        gerekli boru bağlantılarının onarılması.
+                                    </p>
+
+                                </div>
+
+
+                                <div class="appointment-card-actions">
+
+                                    <button type="button" class="cancel-appointment-btn" data-appointment-id="RN001">
+
+                                        <i class="fa-solid fa-xmark"></i>
+
+                                        Randevuyu İptal Et
+
+                                    </button>
+
+                                    <button type="button" class="appointment-detail-btn" data-appointment-id="RN001">
+
+                                        Detayları Gör
+
+                                        <i class="fa-solid fa-arrow-right"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- 2. RANDEVU KARTI -->
+
+                            <article class="appointment-card" data-appointment-id="RN002" data-request-id="TL002"
+                                data-status="upcoming" data-date="2026-12-04T14:00:00" data-price="1250"
+                                data-address="Örnek hizmet adresi">
+
+                                <div class="appointment-card-top">
+
+                                    <span class="appointment-id">
+
+                                        <i class="fa-solid fa-calendar-check"></i>
+
+                                        #RN002
+
+                                    </span>
+
+                                    <span class="appointment-status upcoming">
+
+                                        Onaylandı
+
+                                    </span>
+
+                                </div>
+
+
+                                <div class="appointment-card-header">
+
+                                    <div class="appointment-date-box">
+
+                                        <strong>04</strong>
+
+                                        <span>ARALIK</span>
+
+                                        <small>2026</small>
+
+                                    </div>
+
+                                    <div class="appointment-service-info">
+
+                                        <h3>Mutfak Tesisatı</h3>
+
+                                        <p>
+
+                                            <i class="fa-solid fa-user"></i>
+
+                                            Mehmet Demir
+
+                                        </p>
+
+                                        <span class="appointment-time">
+
+                                            <i class="fa-solid fa-clock"></i>
+
+                                            14:00 - 16:00
+
+                                        </span>
+
+                                    </div>
+
+                                    <div class="appointment-price">
+
+                                        <small>Hizmet Tutarı</small>
+
+                                        <h3>1.250 ₺</h3>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="appointment-description">
+
+                                    <h4>
+
+                                        <i class="fa-solid fa-file-lines"></i>
+
+                                        Hizmet Açıklaması
+
+                                    </h4>
+
+                                    <p>
+                                        Mutfak tesisatının yenilenmesi ve
+                                        lavabo bağlantılarının değiştirilmesi.
+                                    </p>
+
+                                </div>
+
+
+                                <div class="appointment-card-actions">
+
+                                    <button type="button" class="cancel-appointment-btn" data-appointment-id="RN002">
+
+                                        <i class="fa-solid fa-xmark"></i>
+
+                                        Randevuyu İptal Et
+
+                                    </button>
+
+                                    <button type="button" class="appointment-detail-btn" data-appointment-id="RN002">
+
+                                        Detayları Gör
+
+                                        <i class="fa-solid fa-arrow-right"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- 3. RANDEVU KARTI -->
+
+                            <article class="appointment-card" data-appointment-id="RN003" data-request-id="TL003"
+                                data-status="completed" data-date="2026-11-24T11:00:00" data-price="600"
+                                data-address="Örnek hizmet adresi">
+
+                                <div class="appointment-card-top">
+
+                                    <span class="appointment-id">
+
+                                        <i class="fa-solid fa-calendar-check"></i>
+
+                                        #RN003
+
+                                    </span>
+
+                                    <span class="appointment-status completed">
+
+                                        Tamamlandı
+
+                                    </span>
+
+                                </div>
+
+
+                                <div class="appointment-card-header">
+
+                                    <div class="appointment-date-box">
+
+                                        <strong>24</strong>
+
+                                        <span>KASIM</span>
+
+                                        <small>2026</small>
+
+                                    </div>
+
+                                    <div class="appointment-service-info">
+
+                                        <h3>Tıkanıklık Açma</h3>
+
+                                        <p>
+
+                                            <i class="fa-solid fa-user"></i>
+
+                                            Mustafa Kaya
+
+                                        </p>
+
+                                        <span class="appointment-time">
+
+                                            <i class="fa-solid fa-clock"></i>
+
+                                            11:00 - 12:00
+
+                                        </span>
+
+                                    </div>
+
+                                    <div class="appointment-price">
+
+                                        <small>Hizmet Tutarı</small>
+
+                                        <h3>600 ₺</h3>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="appointment-description">
+
+                                    <h4>
+
+                                        <i class="fa-solid fa-file-lines"></i>
+
+                                        Hizmet Açıklaması
+
+                                    </h4>
+
+                                    <p>
+                                        Banyo giderindeki tıkanıklığın
+                                        giderilmesi ve tesisat kontrolü.
+                                    </p>
+
+                                </div>
+
+
+                                <div class="appointment-card-actions">
+
+                                    <button type="button" class="appointment-review-btn" data-appointment-id="RN003">
+
+                                        <i class="fa-solid fa-star"></i>
+
+                                        Değerlendir
+
+                                    </button>
+
+                                    <button type="button" class="appointment-detail-btn" data-appointment-id="RN003">
+
+                                        Detayları Gör
+
+                                        <i class="fa-solid fa-arrow-right"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- 4. RANDEVU KARTI -->
+
+                            <article class="appointment-card" data-appointment-id="RN004" data-request-id="TL004"
+                                data-status="completed" data-date="2026-11-18T09:00:00" data-price="950"
+                                data-address="Örnek hizmet adresi">
+
+                                <div class="appointment-card-top">
+
+                                    <span class="appointment-id">
+
+                                        <i class="fa-solid fa-calendar-check"></i>
+
+                                        #RN004
+
+                                    </span>
+
+                                    <span class="appointment-status completed">
+
+                                        Tamamlandı
+
+                                    </span>
+
+                                </div>
+
+
+                                <div class="appointment-card-header">
+
+                                    <div class="appointment-date-box">
+
+                                        <strong>18</strong>
+
+                                        <span>KASIM</span>
+
+                                        <small>2026</small>
+
+                                    </div>
+
+                                    <div class="appointment-service-info">
+
+                                        <h3>Banyo Tesisatı</h3>
+
+                                        <p>
+
+                                            <i class="fa-solid fa-user"></i>
+
+                                            Ahmet Yılmaz
+
+                                        </p>
+
+                                        <span class="appointment-time">
+
+                                            <i class="fa-solid fa-clock"></i>
+
+                                            09:00 - 11:00
+
+                                        </span>
+
+                                    </div>
+
+                                    <div class="appointment-price">
+
+                                        <small>Hizmet Tutarı</small>
+
+                                        <h3>950 ₺</h3>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="appointment-description">
+
+                                    <h4>
+
+                                        <i class="fa-solid fa-file-lines"></i>
+
+                                        Hizmet Açıklaması
+
+                                    </h4>
+
+                                    <p>
+                                        Banyo tesisatındaki bağlantıların
+                                        kontrol edilmesi ve gerekli onarımların yapılması.
+                                    </p>
+
+                                </div>
+
+
+                                <div class="appointment-card-actions">
+
+                                    <button type="button" class="appointment-review-btn" data-appointment-id="RN004">
+
+                                        <i class="fa-solid fa-star"></i>
+
+                                        Değerlendir
+
+                                    </button>
+
+                                    <button type="button" class="appointment-detail-btn" data-appointment-id="RN004">
+
+                                        Detayları Gör
+
+                                        <i class="fa-solid fa-arrow-right"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- 5. RANDEVU KARTI -->
+
+                            <article class="appointment-card" data-appointment-id="RN005" data-request-id="TL005"
+                                data-status="cancelled" data-date="2026-11-15T13:00:00" data-price="1500"
+                                data-address="Örnek hizmet adresi">
+
+                                <div class="appointment-card-top">
+
+                                    <span class="appointment-id">
+
+                                        <i class="fa-solid fa-calendar-check"></i>
+
+                                        #RN005
+
+                                    </span>
+
+                                    <span class="appointment-status cancelled">
+
+                                        İptal Edildi
+
+                                    </span>
+
+                                </div>
+
+
+                                <div class="appointment-card-header">
+
+                                    <div class="appointment-date-box">
+
+                                        <strong>15</strong>
+
+                                        <span>KASIM</span>
+
+                                        <small>2026</small>
+
+                                    </div>
+
+                                    <div class="appointment-service-info">
+
+                                        <h3>Isıtma Sistemleri</h3>
+
+                                        <p>
+
+                                            <i class="fa-solid fa-user"></i>
+
+                                            Mehmet Demir
+
+                                        </p>
+
+                                        <span class="appointment-time">
+
+                                            <i class="fa-solid fa-clock"></i>
+
+                                            13:00 - 15:00
+
+                                        </span>
+
+                                    </div>
+
+                                    <div class="appointment-price">
+
+                                        <small>Teklif Tutarı</small>
+
+                                        <h3>1.500 ₺</h3>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="appointment-description">
+
+                                    <h4>
+
+                                        <i class="fa-solid fa-file-lines"></i>
+
+                                        Hizmet Açıklaması
+
+                                    </h4>
+
+                                    <p>
+                                        Isıtma sisteminin kontrol edilmesi
+                                        ve tesisat bakımının yapılması.
+                                    </p>
+
+                                </div>
+
+
+                                <div class="appointment-card-actions">
+
+                                    <button type="button" class="appointment-detail-btn" data-appointment-id="RN005">
+
+                                        Detayları Gör
+
+                                        <i class="fa-solid fa-arrow-right"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </article>
+
+
+                            <!-- =====================================
+                            RANDEVU BULUNAMADI ALANI
+                       ===================================== -->
+
+                            <div class="empty-appointments" id="emptyAppointments" hidden>
+
+                                <i class="fa-solid fa-calendar-xmark"></i>
+
+                                <h3>Randevu Bulunamadı</h3>
+
+                                <p>
+                                    Arama kriterlerinize uygun
+                                    randevu bulunamadı.
+                                </p>
+
+                                <button type="button" class="reset-appointment-filter-btn"
+                                    id="resetAppointmentFilterBtn">
+
+                                    Filtreleri Temizle
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <section class="dashboard-section" id="reviews">
+
+                    <div class="reviews-container">
+
+                        <!-- Sayfa Başlığı -->
+
+                        <div class="reviews-header">
+
+                            <h2>Değerlendirmeler</h2>
+
+                            <p>
+                                Aldığınız hizmetleri değerlendirin
+                                ve deneyimlerinizi paylaşın.
+                            </p>
+
+                        </div>
+
+
+                        <!-- Yeni Değerlendirme Formu -->
+
+                        <div class="review-form-container">
+
+                            <div class="review-form-header">
+
+                                <div class="review-header-icon">
+
+                                    <i class="fa-solid fa-star"></i>
+
+                                </div>
+
+                                <h3>Yeni Değerlendirme</h3>
+
+                            </div>
+
+
+                            <form id="reviewForm">
+
+                                <!-- Hizmet Seçimi -->
+
+                                <div class="review-form-group">
+
+                                    <label for="reviewAppointment">
+
+                                        Hizmet Seçiniz
+
+                                    </label>
+
+                                    <select id="reviewAppointment" required>
+
+                                        <option value="">
+                                            Hizmet seçiniz
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <!-- Yıldız Puanlama -->
+
+                                <div class="review-rating">
+
+                                    <h4 id="reviewRatingLabel">
+                                        Aldığınız hizmetten memnun kaldınız mı?
+                                    </h4>
+
+                                    <div class="review-stars" id="reviewStars" role="group"
+                                        aria-labelledby="reviewRatingLabel">
+
+                                        <button type="button" class="review-star" data-rating="1" aria-label="1 yıldız"
+                                            aria-pressed="false">
+
+                                            <i class="fa-solid fa-star"></i>
+
+                                        </button>
+
+                                        <button type="button" class="review-star" data-rating="2" aria-label="2 yıldız"
+                                            aria-pressed="false">
+
+                                            <i class="fa-solid fa-star"></i>
+
+                                        </button>
+
+                                        <button type="button" class="review-star" data-rating="3" aria-label="3 yıldız"
+                                            aria-pressed="false">
+
+                                            <i class="fa-solid fa-star"></i>
+
+                                        </button>
+
+                                        <button type="button" class="review-star" data-rating="4" aria-label="4 yıldız"
+                                            aria-pressed="false">
+
+                                            <i class="fa-solid fa-star"></i>
+
+                                        </button>
+
+                                        <button type="button" class="review-star" data-rating="5" aria-label="5 yıldız"
+                                            aria-pressed="false">
+
+                                            <i class="fa-solid fa-star"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                    <p id="reviewRatingText" aria-live="polite">
+
+                                        Puanınızı seçiniz
+
+                                    </p>
+
+                                </div>
+
+
+                                <!-- Yorum Alanı -->
+
+                                <div class="review-form-group">
+
+                                    <label for="reviewComment">
+
+                                        Yorumunuz
+
+                                        <small>(İsteğe bağlı)</small>
+
+                                    </label>
+
+                                    <textarea id="reviewComment" rows="4" maxlength="500"
+                                        placeholder="Hizmet hakkındaki düşüncelerinizi yazabilirsiniz..."></textarea>
+
+                                    <div class="review-character-counter">
+
+                                        <span id="reviewCommentCount">
+
+                                            0 / 500
+
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Gönderme Butonu -->
+
+                                <button type="submit" class="submit-review-btn" id="submitReviewBtn" disabled>
+
+                                    <i class="fa-solid fa-paper-plane"></i>
+
+                                    Değerlendirmeyi Gönder
+
+                                </button>
+
+                                <p id="reviewFormMessage" role="status"></p>
+
+                            </form>
+
+                        </div>
+
+
+                        <!-- Geçmiş Değerlendirmeler -->
+
+                        <div class="review-history">
+
+                            <div class="review-history-header">
+
+                                <h3>Geçmiş Değerlendirmelerim</h3>
+
+                            </div>
+
+                            <div class="review-list" id="reviewList">
+
+                                <div class="empty-reviews" id="emptyReviews">
+
+                                    <i class="fa-solid fa-comment-dots"></i>
+
+                                    <h4>Henüz Değerlendirme Yok</h4>
+
+                                    <p>
+                                        Yaptığınız değerlendirmeler
+                                        burada görüntülenecektir.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+
+                <section class="dashboard-section" id="profile">
+
+                    <div class="profile-container">
+
+                        <!-- Sayfa Başlığı -->
+
+                        <div class="profile-header">
+
+                            <h2>Profilim</h2>
+
+                            <p>
+                                Kişisel bilgilerinizi ve hesap
+                                ayarlarınızı yönetin.
+                            </p>
+
+                        </div>
+
+
+                        <!-- =====================================
+             PROFİL KARTI
+        ===================================== -->
+
+                        <div class="profile-summary">
+
+                            <div class="profile-cover"></div>
+
+                            <div class="profile-summary-content">
+
+                                <div class="profile-large-avatar" id="profileAvatar">
+
+                                    ÖK
+
+                                </div>
+
+                                <div class="profile-summary-info">
+
+                                    <h3 id="profileFullName">
+                                        Örnek Kullanıcı
+                                    </h3>
+
+                                    <p>Müşteri</p>
+
+                                    <span>
+
+                                        <i class="fa-solid fa-user-circle"></i>
+
+                                        Smart Tesisat Üyesi
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- =====================================
+             KİŞİSEL BİLGİLER
+        ===================================== -->
+
+                        <div class="profile-form-container">
+
+                            <div class="profile-form-header">
+
+                                <div class="profile-header-icon blue">
+
+                                    <i class="fa-solid fa-user"></i>
+
+                                </div>
+
+                                <h3>Kişisel Bilgiler</h3>
+
+                            </div>
+
+
+                            <form id="profileForm" method="post">
+
+                                <div class="profile-form-grid">
+
+                                    <!-- Ad -->
+
+                                    <div class="profile-form-group">
+
+                                        <label for="profileFirstName">
+                                            Adınız
+                                        </label>
+
+                                        <input type="text" id="profileFirstName" value="Örnek" autocomplete="given-name"
+                                            minlength="2" maxlength="50" required>
+
+                                    </div>
+
+
+                                    <!-- Soyad -->
+
+                                    <div class="profile-form-group">
+
+                                        <label for="profileLastName">
+                                            Soyadınız
+                                        </label>
+
+                                        <input type="text" id="profileLastName" value="Kullanıcı"
+                                            autocomplete="family-name" minlength="2" maxlength="50" required>
+
+                                    </div>
+
+
+                                    <!-- E-posta -->
+
+                                    <div class="profile-form-group">
+
+                                        <label for="profileEmail">
+                                            E-posta Adresiniz
+                                        </label>
+
+                                        <input type="email" id="profileEmail" value="ornek@example.com"
+                                            autocomplete="email" maxlength="100" required>
+
+                                    </div>
+
+
+                                    <!-- Telefon -->
+
+                                    <div class="profile-form-group">
+
+                                        <label for="profilePhone">
+                                            Telefon Numaranız
+                                        </label>
+
+                                        <input type="tel" id="profilePhone" placeholder="05XX XXX XX XX"
+                                            autocomplete="tel" maxlength="20" required>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Adres -->
+
+                                <div class="profile-form-group">
+
+                                    <label for="profileAddress">
+                                        Adres
+                                        <small>(İsteğe bağlı)</small>
+                                    </label>
+
+                                    <textarea id="profileAddress" rows="3" maxlength="300" autocomplete="street-address"
+                                        placeholder="Hizmet adresinizi giriniz..."></textarea>
+
+                                </div>
+
+
+                                <!-- Kaydet Butonu -->
+
+                                <div class="profile-form-actions">
+
+                                    <button type="submit" class="save-profile-btn">
+
+                                        <i class="fa-solid fa-floppy-disk"></i>
+
+                                        Değişiklikleri Kaydet
+
+                                    </button>
+
+                                </div>
+
+                                <p id="profileFormMessage" class="profile-message" role="status"></p>
+
+                            </form>
+
+                        </div>
+
+
+                        <!-- =====================================
+             ŞİFRE DEĞİŞTİRME
+        ===================================== -->
+
+                        <div class="profile-form-container">
+
+                            <div class="profile-form-header">
+
+                                <div class="profile-header-icon orange">
+
+                                    <i class="fa-solid fa-lock"></i>
+
+                                </div>
+
+                                <h3>Şifre Değiştir</h3>
+
+                            </div>
+
+
+                            <form id="profilePasswordForm" method="post">
+
+                                <!-- Mevcut Şifre -->
+
+                                <div class="profile-form-group">
+
+                                    <label for="currentProfilePassword">
+                                        Mevcut Şifre
+                                    </label>
+
+                                    <div class="profile-password-wrapper">
+
+                                        <input type="password" id="currentProfilePassword"
+                                            autocomplete="current-password" placeholder="Mevcut şifrenizi giriniz"
+                                            required>
+
+                                        <button type="button" class="profile-password-toggle"
+                                            data-target="currentProfilePassword" aria-label="Şifreyi göster"
+                                            aria-pressed="false">
+
+                                            <i class="fa-solid fa-eye"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Yeni Şifre -->
+
+                                <div class="profile-form-group">
+
+                                    <label for="newProfilePassword">
+                                        Yeni Şifre
+                                    </label>
+
+                                    <div class="profile-password-wrapper">
+
+                                        <input type="password" id="newProfilePassword" autocomplete="new-password"
+                                            placeholder="Yeni şifrenizi giriniz" minlength="8" required>
+
+                                        <button type="button" class="profile-password-toggle"
+                                            data-target="newProfilePassword" aria-label="Şifreyi göster"
+                                            aria-pressed="false">
+
+                                            <i class="fa-solid fa-eye"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                    <small class="profile-field-hint">
+
+                                        Yeni şifreniz en az 8 karakter olmalıdır.
+
+                                    </small>
+
+                                </div>
+
+
+                                <!-- Yeni Şifre Tekrar -->
+
+                                <div class="profile-form-group">
+
+                                    <label for="confirmProfilePassword">
+                                        Yeni Şifre Tekrar
+                                    </label>
+
+                                    <div class="profile-password-wrapper">
+
+                                        <input type="password" id="confirmProfilePassword" autocomplete="new-password"
+                                            placeholder="Yeni şifrenizi tekrar giriniz" minlength="8" required>
+
+                                        <button type="button" class="profile-password-toggle"
+                                            data-target="confirmProfilePassword" aria-label="Şifreyi göster"
+                                            aria-pressed="false">
+
+                                            <i class="fa-solid fa-eye"></i>
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Şifre Güncelleme Butonu -->
+
+                                <div class="profile-form-actions">
+
+                                    <button type="submit" class="save-profile-btn">
+
+                                        <i class="fa-solid fa-lock"></i>
+
+                                        Şifreyi Güncelle
+
+                                    </button>
+
+                                </div>
+
+                                <p id="profilePasswordMessage" class="profile-message" role="status"></p>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <div class="logout-modal" id="logoutModal" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
+
+        <div class="logout-modal-content">
+
+            <div class="logout-icon">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </div>
+
+            <h2 id="logoutTitle">Çıkış Yap</h2>
+
+            <p>Hesabınızdan çıkış yapmak istediğinize emin misiniz?</p>
+
+            <div class="logout-actions">
+
+                <button type="button" class="cancel-logout-btn" id="cancelLogoutBtn">
+                    Vazgeç
+                </button>
+
+                <button type="button" class="confirm-logout-btn" id="confirmLogoutBtn">
+                    Çıkış Yap
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="request-detail-modal" id="requestDetailModal" role="dialog" aria-modal="true"
+        aria-labelledby="detailModalTitle">
+
+        <div class="request-detail-content">
+
+            <div class="detail-modal-header">
+
+                <div>
+
+                    <span id="detailRequestId">#TL001</span>
+
+                    <h2 id="detailModalTitle">Talep Detayları</h2>
+
+                </div>
+
+                <button type="button" class="close-detail-btn" id="closeDetailBtn" aria-label="Pencereyi kapat">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+            <div class="detail-modal-body">
+
+                <div class="detail-info-grid">
+
+                    <div class="detail-info-item">
+                        <span>Hizmet Kategorisi</span>
+                        <strong id="detailCategory">-</strong>
+                    </div>
+
+                    <div class="detail-info-item">
+                        <span>Oluşturulma Tarihi</span>
+                        <strong id="detailDate">-</strong>
+                    </div>
+
+                    <div class="detail-info-item">
+                        <span>Talep Durumu</span>
+                        <strong id="detailStatus">-</strong>
+                    </div>
+
+                    <div class="detail-info-item">
+                        <span>Gelen Teklifler</span>
+                        <strong id="detailOffers">-</strong>
+                    </div>
+
+                </div>
+
+                <div class="detail-description">
+
+                    <h3>
+                        <i class="fa-solid fa-file-lines"></i>
+                        Talep Açıklaması
+                    </h3>
+
+                    <p id="detailDescription">-</p>
+
+                </div>
+
+                <div class="detail-address">
+
+                    <h3>
+                        <i class="fa-solid fa-location-dot"></i>
+                        Hizmet Adresi
+                    </h3>
+
+                    <p id="detailAddress">-</p>
+
+                </div>
+
+                <div class="detail-photo" id="detailPhotoArea" hidden>
+
+                    <h3>
+                        <i class="fa-solid fa-image"></i>
+                        Talep Fotoğrafı
+                    </h3>
+
+                    <img id="detailPhoto" alt="Tesisat sorununa ait fotoğraf">
+
+                </div>
+
+            </div>
+
+            <div class="detail-modal-footer">
+
+                <button type="button" class="detail-close-btn" id="detailCloseBtn">
+
+                    Kapat
+
+                </button>
+
+                <button type="button" class="view-offers-btn" id="viewOffersBtn">
+
+                    <i class="fa-solid fa-envelope-open-text"></i>
+
+                    Teklifleri Gör
+
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+     TEKLİF ONAY PENCERESİ
+    ===================================== -->
+
+    <div class="offer-confirm-modal" id="offerConfirmModal" role="dialog" aria-modal="true"
+        aria-labelledby="offerConfirmTitle" hidden>
+
+        <div class="offer-confirm-content">
+
+            <!-- Kapatma Butonu -->
+
+            <button type="button" class="close-offer-modal" id="closeOfferModal" aria-label="Pencereyi kapat">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+
+            <!-- İşlem İkonu -->
+
+            <div class="offer-confirm-icon" id="offerConfirmIcon">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+            </div>
+
+
+            <!-- Başlık ve Açıklama -->
+
+            <h2 id="offerConfirmTitle">
+                Teklifi Kabul Et
+            </h2>
+
+            <p id="offerConfirmMessage">
+                Bu teklifi kabul etmek istediğinizden emin misiniz?
+            </p>
+
+
+            <!-- Teklif Özeti -->
+
+            <div class="offer-confirm-summary">
+
+                <div class="offer-summary-row">
+
+                    <span>Hizmet Talebi</span>
+
+                    <strong id="confirmRequestName">-</strong>
+
+                </div>
+
+                <div class="offer-summary-row">
+
+                    <span>Usta</span>
+
+                    <strong id="confirmTechnicianName">-</strong>
+
+                </div>
+
+                <div class="offer-summary-row">
+
+                    <span>Teklif Tutarı</span>
+
+                    <strong id="confirmOfferPrice">-</strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Bilgilendirme Alanı -->
+
+            <div class="offer-confirm-notice" id="offerConfirmNotice">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <p id="offerConfirmNoticeText">
+                    Bu teklifi kabul ettiğinizde aynı talebe ait
+                    diğer bekleyen teklifler reddedilecektir.
+                </p>
+
+            </div>
+
+
+            <!-- İşlem Butonları -->
+
+            <div class="offer-confirm-actions">
+
+                <button type="button" class="cancel-offer-action" id="cancelOfferAction">
+
+                    Vazgeç
+
+                </button>
+
+                <button type="button" class="confirm-offer-action" id="confirmOfferAction">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Onayla
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+     RANDEVU DETAY PENCERESİ
+===================================== -->
+
+    <div class="appointment-detail-modal" id="appointmentDetailModal" role="dialog" aria-modal="true"
+        aria-labelledby="appointmentDetailTitle" hidden>
+
+        <div class="appointment-detail-content">
+
+            <!-- Modal Başlığı -->
+
+            <div class="appointment-detail-header">
+
+                <div>
+
+                    <span id="detailAppointmentId">#RN001</span>
+
+                    <h2 id="appointmentDetailTitle">
+
+                        Randevu Detayları
+
+                    </h2>
+
+                </div>
+
+                <button type="button" class="close-appointment-detail-btn" id="closeAppointmentDetailBtn"
+                    aria-label="Pencereyi kapat">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- Modal İçeriği -->
+
+            <div class="appointment-detail-body">
+
+                <div class="appointment-detail-grid">
+
+                    <div class="appointment-detail-item">
+
+                        <span>
+
+                            <i class="fa-solid fa-clipboard-list"></i>
+
+                            Hizmet Talebi
+
+                        </span>
+
+                        <strong id="appointmentDetailRequest">-</strong>
+
+                    </div>
+
+                    <div class="appointment-detail-item">
+
+                        <span>
+
+                            <i class="fa-solid fa-user"></i>
+
+                            Hizmet Veren Usta
+
+                        </span>
+
+                        <strong id="appointmentDetailTechnician">-</strong>
+
+                    </div>
+
+                    <div class="appointment-detail-item">
+
+                        <span>
+
+                            <i class="fa-solid fa-calendar-days"></i>
+
+                            Randevu Tarihi
+
+                        </span>
+
+                        <strong id="appointmentDetailDate">-</strong>
+
+                    </div>
+
+                    <div class="appointment-detail-item">
+
+                        <span>
+
+                            <i class="fa-solid fa-clock"></i>
+
+                            Randevu Saati
+
+                        </span>
+
+                        <strong id="appointmentDetailTime">-</strong>
+
+                    </div>
+
+                    <div class="appointment-detail-item">
+
+                        <span>
+
+                            <i class="fa-solid fa-circle-info"></i>
+
+                            Randevu Durumu
+
+                        </span>
+
+                        <strong id="appointmentDetailStatus">-</strong>
+
+                    </div>
+
+                    <div class="appointment-detail-item">
+
+                        <span>
+
+                            <i class="fa-solid fa-wallet"></i>
+
+                            Teklif Tutarı
+
+                        </span>
+
+                        <strong id="appointmentDetailPrice">-</strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Hizmet Açıklaması -->
+
+                <div class="appointment-detail-description">
+
+                    <h3>
+
+                        <i class="fa-solid fa-file-lines"></i>
+
+                        Hizmet Açıklaması
+
+                    </h3>
+
+                    <p id="appointmentDetailDescription">-</p>
+
+                </div>
+
+
+                <!-- Hizmet Adresi -->
+
+                <div class="appointment-detail-address">
+
+                    <h3>
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        Hizmet Adresi
+
+                    </h3>
+
+                    <p id="appointmentDetailAddress">-</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Modal Butonları -->
+
+            <div class="appointment-detail-footer">
+
+                <button type="button" class="appointment-detail-close" id="appointmentDetailClose">
+
+                    Kapat
+
+                </button>
+
+                <button type="button" class="appointment-detail-cancel" id="appointmentDetailCancel" hidden>
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                    Randevuyu İptal Et
+
+                </button>
+
+                <button type="button" class="appointment-detail-review" id="appointmentDetailReview" hidden>
+
+                    <i class="fa-solid fa-star"></i>
+
+                    Değerlendir
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+     RANDEVU İPTAL ONAY PENCERESİ
+===================================== -->
+
+    <div class="appointment-cancel-modal" id="appointmentCancelModal" role="dialog" aria-modal="true"
+        aria-labelledby="appointmentCancelTitle" hidden>
+
+        <div class="appointment-cancel-content">
+
+            <!-- Kapatma Butonu -->
+
+            <button type="button" class="close-appointment-cancel-btn" id="closeAppointmentCancelBtn"
+                aria-label="Pencereyi kapat">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+
+            <!-- İptal İkonu -->
+
+            <div class="appointment-cancel-icon">
+
+                <i class="fa-solid fa-calendar-xmark"></i>
+
+            </div>
+
+
+            <!-- Başlık ve Açıklama -->
+
+            <h2 id="appointmentCancelTitle">
+
+                Randevuyu İptal Et
+
+            </h2>
+
+            <p class="appointment-cancel-message">
+
+                Bu randevuyu iptal etmek istediğinizden
+                emin misiniz?
+
+            </p>
+
+
+            <!-- Randevu Özeti -->
+
+            <div class="appointment-cancel-summary">
+
+                <div class="appointment-summary-row">
+
+                    <span>Hizmet</span>
+
+                    <strong id="cancelAppointmentService">-</strong>
+
+                </div>
+
+                <div class="appointment-summary-row">
+
+                    <span>Usta</span>
+
+                    <strong id="cancelAppointmentTechnician">-</strong>
+
+                </div>
+
+                <div class="appointment-summary-row">
+
+                    <span>Tarih</span>
+
+                    <strong id="cancelAppointmentDate">-</strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- İptal Nedeni -->
+
+            <div class="appointment-cancel-reason">
+
+                <label for="appointmentCancelReason">
+
+                    İptal Nedeni
+
+                    <small>(İsteğe bağlı)</small>
+
+                </label>
+
+                <textarea id="appointmentCancelReason"
+                    placeholder="Randevunuzu neden iptal etmek istediğinizi yazabilirsiniz..." rows="3"
+                    maxlength="300"></textarea>
+
+            </div>
+
+
+            <!-- Uyarı Alanı -->
+
+            <div class="appointment-cancel-notice">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                <p>
+                    Randevunuz iptal edilen randevular
+                    arasına taşınacaktır.
+                </p>
+
+            </div>
+
+
+            <!-- İşlem Butonları -->
+
+            <div class="appointment-cancel-actions">
+
+                <button type="button" class="abort-appointment-cancel" id="abortAppointmentCancel">
+
+                    Vazgeç
+
+                </button>
+
+                <button type="button" class="confirm-appointment-cancel" id="confirmAppointmentCancel">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                    Randevuyu İptal Et
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="customer.js"></script>
+</body>
+
+</html>

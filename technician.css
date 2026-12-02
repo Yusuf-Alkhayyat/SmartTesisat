@@ -1,0 +1,9548 @@
+
+/* =====================================
+   SMART TESİSAT - USTA PANELİ
+===================================== */
+
+
+/* 1. Genel Ayarlar */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #172554;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.sidebar {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 260px;
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: #172554;
+    color: #ffffff;
+
+    padding: 25px 18px;
+
+    overflow-y: auto;
+
+    z-index: 1000;
+
+    transition: transform 0.3s ease;
+}
+
+
+/* 2. Sidebar Logo */
+
+.sidebar-brand {
+    padding: 10px 10px 25px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+    margin-bottom: 25px;
+}
+
+.sidebar-brand a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #ffffff;
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.sidebar-brand a i {
+    color: #60a5fa;
+    font-size: 25px;
+}
+
+.sidebar-brand p {
+    color: #94a3b8;
+
+    font-size: 13px;
+
+    margin-top: 7px;
+}
+
+
+/* 3. Sidebar Menü */
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    margin-bottom: 30px;
+}
+
+.nav-title {
+    color: #94a3b8;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    padding: 0 12px;
+
+    margin-bottom: 8px;
+}
+
+.nav-item {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    background-color: transparent;
+    color: #cbd5e1;
+
+    border: none;
+    border-radius: 9px;
+
+    padding: 13px 14px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    text-align: left;
+
+    transition: background-color 0.25s,
+                color 0.25s;
+}
+
+.nav-item i {
+    width: 22px;
+
+    font-size: 17px;
+
+    text-align: center;
+}
+
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+.nav-item.active {
+    background-color: #2563eb;
+    color: #ffffff;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+
+/* 4. Çıkış Butonu */
+
+.logout-btn {
+    color: #fca5a5;
+}
+
+.logout-btn:hover {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #ffffff;
+}
+
+
+/* 5. Sidebar Alt Bilgi */
+
+.sidebar-footer {
+    margin-top: auto;
+
+    padding: 20px 10px 5px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-footer p {
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sidebar-footer small {
+    color: #94a3b8;
+
+    font-size: 11px;
+}
+
+
+/* 6. Mobil Menü Arka Planı */
+
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: none;
+
+    background-color: rgba(15, 23, 42, 0.6);
+
+    z-index: 999;
+}
+
+
+/* =====================================
+   ANA İÇERİK ALANI
+===================================== */
+
+.main-area {
+    flex: 1;
+    min-width: 0;
+
+    margin-left: 260px;
+}
+
+.dashboard-content {
+    padding: 30px;
+}
+
+.dashboard-section {
+    display: none;
+}
+
+.dashboard-section.active {
+    display: block;
+}
+
+
+/* =====================================
+   TOPBAR
+===================================== */
+
+.topbar {
+    position: sticky;
+    top: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    background-color: #ffffff;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    padding: 18px 30px;
+
+    z-index: 100;
+}
+
+.topbar-left,
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.topbar-left {
+    min-width: 0;
+}
+
+.topbar-right {
+    flex-shrink: 0;
+}
+
+.topbar-left h1 {
+    font-size: 23px;
+    font-weight: 700;
+
+    color: #172554;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 7. Mobil Menü Butonu */
+
+.sidebar-toggle {
+    display: none;
+
+    width: 40px;
+    height: 40px;
+
+    background-color: #f1f5f9;
+    color: #172554;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 20px;
+
+    flex-shrink: 0;
+}
+
+.sidebar-toggle:hover {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+
+/* =====================================
+   BİLDİRİM BUTONU
+===================================== */
+
+.notification-btn {
+    position: relative;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #f1f5f9;
+    color: #64748b;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 19px;
+
+    transition: 0.25s;
+}
+
+.notification-btn:hover {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.notification-count {
+    position: absolute;
+
+    top: -5px;
+    right: -5px;
+
+    min-width: 19px;
+    height: 19px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #dc2626;
+    color: #ffffff;
+
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+
+/* =====================================
+   BİLDİRİM PENCERESİ
+===================================== */
+
+.notification-panel {
+    position: absolute;
+
+    top: calc(100% + 10px);
+    right: 30px;
+
+    width: 380px;
+    max-width: calc(100vw - 30px);
+
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.15);
+
+    z-index: 500;
+
+    animation: technicianFadeIn 0.25s ease;
+}
+
+.notification-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 18px;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.notification-header h3 {
+    font-size: 17px;
+    color: #172554;
+}
+
+.mark-read-btn {
+    background: transparent;
+
+    border: none;
+
+    color: #2563eb;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.mark-read-btn:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+.notification-list {
+    max-height: 380px;
+    max-height: min(380px, 60dvh);
+
+    overflow-y: auto;
+}
+
+.notification-item {
+    position: relative;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 18px;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.notification-item:last-child {
+    border-bottom: none;
+}
+
+.notification-item.unread {
+    background-color: #eff6ff;
+}
+
+.notification-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    font-size: 17px;
+
+    flex-shrink: 0;
+}
+
+.notification-icon.blue {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.notification-icon.green {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.notification-icon.orange {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+.notification-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-text h4 {
+    font-size: 13px;
+    color: #172554;
+
+    margin-bottom: 4px;
+}
+
+.notification-text p {
+    font-size: 12px;
+    line-height: 1.6;
+
+    color: #64748b;
+
+    margin-bottom: 6px;
+}
+
+.notification-text small {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.unread-dot {
+    width: 8px;
+    height: 8px;
+
+    background-color: #2563eb;
+
+    border-radius: 50%;
+
+    margin-top: 6px;
+
+    flex-shrink: 0;
+}
+
+.notification-item:not(.unread) .unread-dot {
+    display: none;
+}
+
+
+/* =====================================
+   ÜST MENÜ KULLANICI PROFİLİ
+===================================== */
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding-left: 20px;
+
+    border-left: 1px solid #e2e8f0;
+}
+
+.user-avatar {
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #dbeafe;
+    color: #2563eb;
+
+    border-radius: 50%;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    flex-shrink: 0;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #172554;
+}
+
+.user-role {
+    font-size: 12px;
+    color: #64748b;
+}
+
+
+/* =====================================
+   KARŞILAMA ALANI
+===================================== */
+
+.welcome-banner {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+
+    background: linear-gradient(
+        135deg,
+        #172554,
+        #1d4ed8,
+        #2563eb
+    );
+
+    border-radius: 18px;
+
+    padding: 40px;
+    margin-bottom: 30px;
+
+    overflow: hidden;
+}
+
+.welcome-content {
+    position: relative;
+
+    flex: 1;
+    min-width: 0;
+
+    z-index: 1;
+}
+
+
+/* 8. Karşılama Etiketleri */
+
+.welcome-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 18px;
+}
+
+.welcome-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+
+    padding: 7px 13px;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.verification-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    background-color: #dcfce7;
+    color: #15803d;
+
+    border-radius: 30px;
+
+    padding: 7px 13px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* 9. Karşılama Yazısı */
+
+.welcome-content h2 {
+    font-size: 34px;
+    font-weight: 700;
+
+    color: #ffffff;
+
+    margin-bottom: 12px;
+
+    overflow-wrap: anywhere;
+}
+
+.welcome-content p {
+    max-width: 550px;
+
+    color: #dbeafe;
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    margin-bottom: 25px;
+}
+
+
+/* 10. Talepleri İncele Butonu */
+
+.view-requests-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background-color: #ffffff;
+    color: #2563eb;
+
+    border: none;
+    border-radius: 10px;
+
+    padding: 13px 22px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.view-requests-btn:hover {
+    background-color: #eff6ff;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+/* 11. Karşılama Görseli */
+
+.welcome-visual {
+    width: 180px;
+    height: 180px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(255, 255, 255, 0.1);
+
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+
+    flex-shrink: 0;
+}
+
+.welcome-visual i {
+    color: rgba(255, 255, 255, 0.85);
+
+    font-size: 75px;
+
+    transform: rotate(-10deg);
+}
+
+
+/* =====================================
+   İSTATİSTİK KARTLARI
+===================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    padding: 22px;
+
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    font-size: 22px;
+
+    flex-shrink: 0;
+}
+
+.stat-icon.blue {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.stat-icon.orange {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+.stat-icon.purple {
+    background-color: #ede9fe;
+    color: #7c3aed;
+}
+
+.stat-icon.green {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.stat-info {
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.stat-info p {
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.stat-info h3 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #172554;
+
+    margin: 5px 0;
+}
+
+.stat-info small {
+    font-size: 12px;
+    color: #64748b;
+}
+
+
+/* =====================================
+   SON GELEN TALEPLER
+===================================== */
+
+.recent-requests,
+.upcoming-appointment {
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+
+/* 12. Bölüm Başlıkları */
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.section-header h2 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #172554;
+
+    margin-bottom: 4px;
+}
+
+.section-header p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.view-all-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background-color: #eff6ff;
+    color: #2563eb;
+
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+
+    padding: 10px 15px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition: 0.25s;
+}
+
+.view-all-btn:hover {
+    background-color: #2563eb;
+    color: #ffffff;
+
+    border-color: #2563eb;
+}
+
+
+/* 13. Talep Tablosu */
+
+.table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+.requests-table {
+    width: 100%;
+    min-width: 760px;
+
+    border-collapse: collapse;
+
+    text-align: left;
+}
+
+.requests-table thead {
+    background-color: #f8fafc;
+}
+
+.requests-table th {
+    padding: 15px 12px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    color: #64748b;
+
+    white-space: nowrap;
+}
+
+.requests-table td {
+    padding: 18px 12px;
+
+    font-size: 13px;
+    color: #334155;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.requests-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.requests-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.requests-table td:first-child {
+    color: #2563eb;
+    font-weight: 600;
+}
+
+
+/* 14. Durum Etiketleri */
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 12px;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.status-badge.new {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.status-badge.offered {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.status-badge.confirmed {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+
+/* 15. İncele Butonu */
+
+.detail-btn {
+    background-color: #eff6ff;
+    color: #2563eb;
+
+    border: 1px solid #dbeafe;
+    border-radius: 7px;
+
+    padding: 8px 14px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.detail-btn:hover {
+    background-color: #2563eb;
+    color: #ffffff;
+
+    border-color: #2563eb;
+}
+
+
+/* =====================================
+   YAKLAŞAN RANDEVU KARTI
+===================================== */
+
+.upcoming-appointment-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    background-color: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    padding: 22px;
+}
+
+
+/* 16. Randevu Tarihi */
+
+.upcoming-date-box {
+    width: 95px;
+    min-height: 100px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+
+    background: linear-gradient(
+        135deg,
+        #eff6ff,
+        #dbeafe
+    );
+
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+
+    padding: 12px;
+
+    flex-shrink: 0;
+}
+
+.upcoming-date-box strong {
+    font-size: 32px;
+    line-height: 1.2;
+
+    color: #2563eb;
+}
+
+.upcoming-date-box span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    color: #1d4ed8;
+}
+
+.upcoming-date-box small {
+    font-size: 12px;
+    color: #64748b;
+}
+
+
+/* 17. Randevu Bilgileri */
+
+.upcoming-appointment-info {
+    flex: 1;
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.upcoming-appointment-info h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #172554;
+
+    margin-bottom: 8px;
+}
+
+.upcoming-appointment-info p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 13px;
+    color: #64748b;
+
+    margin-bottom: 5px;
+}
+
+.upcoming-appointment-info p i {
+    color: #2563eb;
+
+    width: 16px;
+}
+
+.upcoming-appointment-price {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.upcoming-appointment-price small {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.upcoming-appointment-price h3 {
+    font-size: 25px;
+    color: #2563eb;
+}
+
+
+/* =====================================
+   ÇIKIŞ ONAY PENCERESİ
+===================================== */
+
+.logout-modal {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(15, 23, 42, 0.6);
+
+    backdrop-filter: blur(4px);
+
+    padding: 20px;
+
+    z-index: 2000;
+}
+
+.logout-modal-content {
+    width: 100%;
+    max-width: 420px;
+
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+
+    background-color: #ffffff;
+
+    border-radius: 18px;
+
+    padding: 35px;
+
+    text-align: center;
+
+    overflow-y: auto;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+
+    animation: technicianFadeIn 0.3s ease;
+}
+
+.logout-icon {
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #fee2e2;
+    color: #dc2626;
+
+    border-radius: 50%;
+
+    font-size: 30px;
+
+    margin: 0 auto 20px;
+}
+
+.logout-modal-content h2 {
+    font-size: 24px;
+    color: #172554;
+
+    margin-bottom: 12px;
+}
+
+.logout-modal-content p {
+    font-size: 14px;
+    color: #64748b;
+
+    margin-bottom: 25px;
+}
+
+.logout-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.logout-actions button {
+    flex: 1;
+
+    border: none;
+    border-radius: 9px;
+
+    padding: 13px 18px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+#cancelLogoutBtn {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+#cancelLogoutBtn:hover {
+    background-color: #e2e8f0;
+}
+
+#confirmLogoutBtn {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+#confirmLogoutBtn:hover {
+    background-color: #b91c1c;
+}
+
+
+/* =====================================
+   ANİMASYONLAR
+===================================== */
+
+@keyframes technicianFadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =====================================
+   RESPONSIVE TASARIM
+===================================== */
+
+
+/* 18. Küçük Masaüstü Ekranları */
+
+@media (max-width: 1200px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .welcome-visual {
+        width: 150px;
+        height: 150px;
+    }
+
+    .welcome-visual i {
+        font-size: 60px;
+    }
+
+    .upcoming-appointment-card {
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* 19. Tablet Ekranları */
+
+@media (max-width: 992px) {
+
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay.active {
+        display: block;
+    }
+
+    .main-area {
+        margin-left: 0;
+    }
+
+    .sidebar-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .dashboard-content {
+        padding: 25px;
+    }
+
+    .topbar {
+        padding: 15px 25px;
+    }
+
+    .welcome-banner {
+        padding: 30px;
+    }
+
+}
+
+
+/* 20. Telefon Ekranları */
+
+@media (max-width: 768px) {
+
+    .dashboard-content {
+        padding: 20px;
+    }
+
+    .topbar {
+        padding: 15px 20px;
+    }
+
+    .topbar-left,
+    .topbar-right {
+        gap: 12px;
+    }
+
+    .topbar-left h1 {
+        font-size: 19px;
+    }
+
+    .user-info {
+        display: none;
+    }
+
+    .user-profile {
+        padding-left: 12px;
+    }
+
+    .welcome-banner {
+        padding: 25px;
+        gap: 20px;
+    }
+
+    .welcome-content h2 {
+        font-size: 27px;
+    }
+
+    .welcome-content p {
+        font-size: 14px;
+    }
+
+    .welcome-visual {
+        display: none;
+    }
+
+    .stats-grid {
+        gap: 15px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .stat-info h3 {
+        font-size: 26px;
+    }
+
+    .recent-requests,
+    .upcoming-appointment {
+        padding: 20px;
+    }
+
+    .section-header h2 {
+        font-size: 19px;
+    }
+
+    .upcoming-appointment-card {
+        gap: 15px;
+        padding: 18px;
+    }
+
+    .notification-panel {
+        right: 20px;
+    }
+
+}
+
+
+/* 21. Küçük Telefon Ekranları */
+
+@media (max-width: 480px) {
+
+    .sidebar {
+        width: min(260px, 85vw);
+    }
+
+    .dashboard-content {
+        padding: 15px;
+    }
+
+    .topbar {
+        padding: 12px 15px;
+    }
+
+    .topbar-left,
+    .topbar-right {
+        gap: 10px;
+    }
+
+    .topbar-left h1 {
+        font-size: 16px;
+    }
+
+    .sidebar-toggle,
+    .notification-btn,
+    .user-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .sidebar-toggle {
+        font-size: 17px;
+    }
+
+    .notification-btn {
+        font-size: 16px;
+    }
+
+    .user-avatar {
+        font-size: 12px;
+    }
+
+    .user-profile {
+        padding-left: 10px;
+    }
+
+
+    /* Karşılama Alanı */
+
+    .welcome-banner {
+        padding: 20px;
+        border-radius: 14px;
+
+        margin-bottom: 20px;
+    }
+
+    .welcome-badges {
+        gap: 7px;
+        margin-bottom: 15px;
+    }
+
+    .welcome-badge,
+    .verification-badge {
+        font-size: 10px;
+        padding: 6px 10px;
+    }
+
+    .welcome-content h2 {
+        font-size: 23px;
+    }
+
+    .welcome-content p {
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .view-requests-btn {
+        width: 100%;
+        min-height: 44px;
+
+        font-size: 12px;
+
+        padding: 12px;
+    }
+
+
+    /* İstatistik Kartları */
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .stat-card {
+        padding: 14px;
+        gap: 10px;
+
+        border-radius: 12px;
+    }
+
+    .stat-icon {
+        width: 38px;
+        height: 38px;
+
+        border-radius: 9px;
+
+        font-size: 17px;
+    }
+
+    .stat-info p {
+        font-size: 12px;
+    }
+
+    .stat-info h3 {
+        font-size: 24px;
+    }
+
+    .stat-info small {
+        font-size: 11px;
+    }
+
+
+    /* Son Gelen Talepler */
+
+    .recent-requests,
+    .upcoming-appointment {
+        padding: 15px;
+
+        border-radius: 12px;
+
+        margin-bottom: 20px;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 12px;
+
+        margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+        font-size: 18px;
+    }
+
+    .section-header p {
+        font-size: 12px;
+    }
+
+    .view-all-btn {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .requests-table th,
+    .requests-table td {
+        padding: 13px 10px;
+    }
+
+
+    /* Yaklaşan Randevu */
+
+    .upcoming-appointment-card {
+        display: grid;
+        grid-template-columns: 70px minmax(0, 1fr);
+
+        gap: 12px;
+
+        padding: 12px;
+    }
+
+    .upcoming-date-box {
+        width: 70px;
+        min-height: 85px;
+
+        padding: 8px;
+    }
+
+    .upcoming-date-box strong {
+        font-size: 27px;
+    }
+
+    .upcoming-date-box span {
+        font-size: 10px;
+        letter-spacing: 0;
+    }
+
+    .upcoming-date-box small {
+        font-size: 10px;
+    }
+
+    .upcoming-appointment-info h3 {
+        font-size: 15px;
+    }
+
+    .upcoming-appointment-info p {
+        font-size: 12px;
+    }
+
+    .upcoming-appointment-price {
+        grid-column: 1 / -1;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+
+        background-color: #eff6ff;
+
+        border-radius: 8px;
+
+        padding: 12px;
+
+        text-align: left;
+    }
+
+    .upcoming-appointment-price h3 {
+        font-size: 22px;
+    }
+
+    .upcoming-appointment-card .status-badge {
+        grid-column: 1 / -1;
+
+        justify-self: start;
+    }
+
+
+    /* Bildirimler */
+
+    .notification-panel {
+        right: 15px;
+
+        width: calc(100vw - 30px);
+    }
+
+    .notification-header {
+        padding: 15px;
+    }
+
+    .notification-item {
+        padding: 15px;
+    }
+
+    .notification-icon {
+        width: 35px;
+        height: 35px;
+
+        font-size: 15px;
+    }
+
+
+    /* Çıkış Penceresi */
+
+    .logout-modal {
+        padding: 15px;
+    }
+
+    .logout-modal-content {
+        padding: 25px 20px;
+
+        max-height: calc(100vh - 30px);
+        max-height: calc(100dvh - 30px);
+
+        border-radius: 14px;
+    }
+
+    .logout-modal-content h2 {
+        font-size: 21px;
+    }
+
+    .logout-actions {
+        flex-direction: column;
+    }
+
+    .logout-actions button {
+        width: 100%;
+        min-height: 44px;
+    }
+
+}
+
+
+/* 22. Çok Küçük Telefon Ekranları */
+
+@media (max-width: 360px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .stat-info {
+        flex: 1;
+    }
+
+    .topbar-left h1 {
+        font-size: 14px;
+    }
+
+    .topbar-left,
+    .topbar-right {
+        gap: 7px;
+    }
+
+    .user-profile {
+        padding-left: 7px;
+    }
+
+    .welcome-content h2 {
+        font-size: 20px;
+    }
+
+}
+
+
+/* =====================================
+   ERİŞİLEBİLİRLİK
+===================================== */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .stat-card:hover,
+    .view-requests-btn:hover {
+        transform: none;
+    }
+
+}
+
+
+
+/* =====================================
+   GELEN TALEPLER BÖLÜMÜ
+===================================== */
+
+.incoming-requests-container {
+    width: 100%;
+}
+
+
+/* 1. Sayfa Başlığı */
+
+.incoming-requests-header {
+    margin-bottom: 25px;
+}
+
+.incoming-requests-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #172554;
+
+    margin-bottom: 5px;
+}
+
+.incoming-requests-header p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+
+/* =====================================
+   İSTATİSTİK KARTLARI
+===================================== */
+
+.incoming-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+
+    margin-bottom: 25px;
+}
+
+.incoming-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    padding: 22px;
+
+    transition: 0.3s;
+}
+
+.incoming-stat-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.incoming-stat-icon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    font-size: 22px;
+
+    flex-shrink: 0;
+}
+
+.incoming-stat-icon.blue {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.incoming-stat-icon.orange {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+.incoming-stat-icon.green {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.incoming-stat-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.incoming-stat-info p {
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.incoming-stat-info h3 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #172554;
+
+    margin: 5px 0;
+}
+
+.incoming-stat-info small {
+    font-size: 12px;
+    color: #64748b;
+}
+
+
+/* =====================================
+   ARAMA VE FİLTRELEME
+===================================== */
+
+.incoming-toolbar {
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+
+/* 2. Arama Alanı */
+
+.incoming-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+
+    padding: 13px 16px;
+    margin-bottom: 20px;
+
+    transition: 0.3s;
+}
+
+.incoming-search > i {
+    font-size: 17px;
+    color: #94a3b8;
+}
+
+.incoming-search input {
+    width: 100%;
+    min-width: 0;
+
+    background: transparent;
+
+    border: none;
+    outline: none;
+
+    font-size: 14px;
+    color: #172554;
+}
+
+.incoming-search input::placeholder {
+    color: #94a3b8;
+}
+
+.incoming-search:focus-within {
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.incoming-search:focus-within > i {
+    color: #2563eb;
+}
+
+
+/* 3. Filtre Butonları */
+
+.incoming-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+.incoming-filter-btn {
+    background-color: #f1f5f9;
+    color: #64748b;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    padding: 10px 18px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.incoming-filter-btn:hover {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.incoming-filter-btn.active {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+
+/* 4. Sonuç Sayısı ve Sıralama */
+
+.incoming-toolbar-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    border-top: 1px solid #e2e8f0;
+
+    padding-top: 18px;
+}
+
+#incomingResultCount {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.incoming-sort {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.incoming-sort label {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.incoming-sort select {
+    background-color: #ffffff;
+    color: #172554;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    padding: 9px 12px;
+
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+.incoming-sort select:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+
+/* =====================================
+   GELEN TALEP KARTLARI
+===================================== */
+
+.incoming-request-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+}
+
+.incoming-request-card {
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+
+    padding: 25px;
+
+    transition: 0.3s;
+}
+
+.incoming-request-card:hover {
+    border-color: #bfdbfe;
+
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.06);
+}
+
+.incoming-request-card[data-status="offered"] {
+    border-color: #fde68a;
+}
+
+
+/* 5. Kart Üst Bilgileri */
+
+.incoming-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+}
+
+.incoming-request-id {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.incoming-request-id i {
+    color: #2563eb;
+}
+
+
+/* 6. Hizmet Bilgileri */
+
+.incoming-card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    margin-bottom: 20px;
+}
+
+.incoming-card-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        #eff6ff,
+        #dbeafe
+    );
+
+    color: #2563eb;
+
+    border: 1px solid #bfdbfe;
+    border-radius: 14px;
+
+    font-size: 28px;
+
+    flex-shrink: 0;
+}
+
+.incoming-card-info {
+    flex: 1;
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.incoming-card-info h3 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #172554;
+
+    margin-bottom: 5px;
+}
+
+.incoming-card-info p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+
+/* 7. Müşteri, Konum ve Tarih */
+
+.incoming-card-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px 25px;
+
+    margin-bottom: 20px;
+}
+
+.incoming-card-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 13px;
+    color: #64748b;
+
+    overflow-wrap: anywhere;
+}
+
+.incoming-card-meta i {
+    color: #2563eb;
+
+    flex-shrink: 0;
+}
+
+
+/* 8. Hizmet Açıklaması */
+
+.incoming-card-description {
+    background-color: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.incoming-card-description h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #172554;
+
+    margin-bottom: 8px;
+}
+
+.incoming-card-description p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #64748b;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================
+   TALEP KARTI BUTONLARI
+===================================== */
+
+.incoming-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #e2e8f0;
+}
+
+.incoming-detail-btn,
+.send-offer-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    border-radius: 9px;
+
+    padding: 12px 22px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+
+/* 9. Detayları Gör Butonu */
+
+.incoming-detail-btn {
+    background-color: #eff6ff;
+    color: #2563eb;
+
+    border: 1px solid #dbeafe;
+}
+
+.incoming-detail-btn:hover {
+    background-color: #dbeafe;
+    border-color: #bfdbfe;
+}
+
+
+/* 10. Teklif Ver Butonu */
+
+.send-offer-btn {
+    background-color: #2563eb;
+    color: #ffffff;
+
+    border: 1px solid #2563eb;
+}
+
+.send-offer-btn:hover:not(:disabled) {
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
+}
+
+
+/* Teklif Gönderildi Durumu */
+
+.send-offer-btn:disabled {
+    background-color: #dcfce7;
+    color: #15803d;
+
+    border-color: #bbf7d0;
+
+    cursor: not-allowed;
+
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* =====================================
+   TALEP BULUNAMADI ALANI
+===================================== */
+
+.empty-incoming-requests {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    padding: 55px 20px;
+
+    text-align: center;
+}
+
+.empty-incoming-requests > i {
+    font-size: 50px;
+    color: #cbd5e1;
+
+    margin-bottom: 10px;
+}
+
+.empty-incoming-requests h3 {
+    font-size: 21px;
+    color: #172554;
+}
+
+.empty-incoming-requests p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.reset-incoming-filter-btn {
+    background-color: #2563eb;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 8px;
+
+    padding: 12px 20px;
+    margin-top: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.reset-incoming-filter-btn:hover {
+    background-color: #1d4ed8;
+}
+
+
+/* =====================================
+   MODAL PENCERELERİ - ORTAK TASARIM
+===================================== */
+
+.incoming-detail-modal,
+.send-offer-modal {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(15, 23, 42, 0.6);
+
+    backdrop-filter: blur(4px);
+
+    padding: 20px;
+}
+
+.incoming-detail-modal {
+    z-index: 2100;
+}
+
+.send-offer-modal {
+    z-index: 2200;
+}
+
+
+/* Modal İçerikleri */
+
+.incoming-detail-content,
+.send-offer-content {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 650px;
+
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+
+    background-color: #ffffff;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+
+    animation: technicianFadeIn 0.3s ease;
+}
+
+
+/* 11. Modal Başlıkları */
+
+.incoming-detail-header,
+.send-offer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    padding: 25px 30px;
+
+    flex-shrink: 0;
+}
+
+.incoming-detail-header h2,
+.send-offer-header h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #172554;
+
+    overflow-wrap: anywhere;
+}
+
+#incomingDetailId {
+    display: inline-block;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: #2563eb;
+
+    margin-bottom: 5px;
+}
+
+.send-offer-header p {
+    font-size: 13px;
+    color: #64748b;
+
+    margin-top: 5px;
+}
+
+
+/* 12. Modal Kapatma Butonları */
+
+.close-incoming-detail-btn,
+.close-send-offer-btn {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #f1f5f9;
+    color: #64748b;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 18px;
+
+    flex-shrink: 0;
+
+    transition: 0.25s;
+}
+
+.close-incoming-detail-btn:hover,
+.close-send-offer-btn:hover {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+
+/* =====================================
+   TALEP DETAY PENCERESİ
+===================================== */
+
+.incoming-detail-body {
+    padding: 25px 30px;
+
+    overflow-y: auto;
+
+    flex: 1;
+    min-height: 0;
+}
+
+
+/* 13. Talep Bilgi Kutuları */
+
+.incoming-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.incoming-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    background-color: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    padding: 18px;
+}
+
+.incoming-detail-item span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.incoming-detail-item strong {
+    font-size: 15px;
+    font-weight: 600;
+    color: #172554;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 14. Açıklama ve Hizmet Bölgesi */
+
+.incoming-detail-description,
+.incoming-detail-location,
+.incoming-detail-photo {
+    background-color: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.incoming-detail-description h3,
+.incoming-detail-location h3,
+.incoming-detail-photo h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 15px;
+    font-weight: 600;
+    color: #172554;
+
+    margin-bottom: 10px;
+}
+
+.incoming-detail-description h3 i,
+.incoming-detail-location h3 i {
+    color: #2563eb;
+}
+
+.incoming-detail-description p,
+.incoming-detail-location p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #64748b;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 15. Talep Fotoğrafı */
+
+.incoming-detail-photo img {
+    display: block;
+
+    width: 100%;
+    max-height: 280px;
+
+    object-fit: contain;
+
+    background-color: #e2e8f0;
+
+    border-radius: 9px;
+}
+
+
+/* =====================================
+   TEKLİF VERME PENCERESİ
+===================================== */
+
+#sendOfferForm {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-height: 0;
+}
+
+.send-offer-body {
+    padding: 25px 30px;
+
+    overflow-y: auto;
+
+    flex: 1;
+    min-height: 0;
+}
+
+
+/* 16. Talep Özeti */
+
+.send-offer-summary {
+    background-color: #eff6ff;
+
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+
+    padding: 18px;
+    margin-bottom: 25px;
+}
+
+.send-offer-summary > span {
+    display: inline-block;
+
+    font-size: 12px;
+    font-weight: 600;
+    color: #2563eb;
+
+    margin-bottom: 5px;
+}
+
+.send-offer-summary h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #172554;
+
+    margin-bottom: 5px;
+
+    overflow-wrap: anywhere;
+}
+
+.send-offer-summary p {
+    font-size: 13px;
+    color: #64748b;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 17. Teklif Formu Alanları */
+
+.offer-form-group {
+    margin-bottom: 22px;
+}
+
+.offer-form-group label {
+    display: block;
+
+    font-size: 14px;
+    font-weight: 600;
+    color: #172554;
+
+    margin-bottom: 10px;
+}
+
+.offer-form-group input,
+.offer-form-group select,
+.offer-form-group textarea {
+    width: 100%;
+    min-width: 0;
+
+    background-color: #ffffff;
+    color: #172554;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+
+    padding: 13px 15px;
+
+    font-size: 14px;
+
+    transition: 0.25s;
+}
+
+.offer-form-group input:focus,
+.offer-form-group select:focus,
+.offer-form-group textarea:focus {
+    outline: none;
+
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.offer-form-group input::placeholder,
+.offer-form-group textarea::placeholder {
+    color: #94a3b8;
+}
+
+.offer-form-group select {
+    cursor: pointer;
+}
+
+.offer-form-group textarea {
+    min-height: 110px;
+
+    line-height: 1.7;
+    resize: vertical;
+}
+
+
+/* 18. Teklif Tutarı Alanı */
+
+.offer-amount-wrapper {
+    position: relative;
+}
+
+.offer-amount-wrapper input {
+    padding-right: 55px;
+}
+
+.offer-amount-wrapper > span {
+    position: absolute;
+
+    top: 50%;
+    right: 18px;
+
+    transform: translateY(-50%);
+
+    font-size: 20px;
+    font-weight: 700;
+    color: #2563eb;
+
+    pointer-events: none;
+}
+
+
+/* 19. Karakter Sayacı */
+
+.offer-description-counter {
+    display: flex;
+    justify-content: flex-end;
+
+    font-size: 12px;
+    color: #64748b;
+
+    margin-top: 5px;
+}
+
+
+/* 20. Teklif Bilgilendirme Alanı */
+
+.send-offer-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    background-color: #eff6ff;
+
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+
+    padding: 15px;
+}
+
+.send-offer-notice > i {
+    color: #2563eb;
+
+    margin-top: 3px;
+
+    flex-shrink: 0;
+}
+
+.send-offer-notice p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #1d4ed8;
+}
+
+
+/* 21. İşlem Mesajları */
+
+#sendOfferMessage {
+    font-size: 13px;
+
+    margin-top: 15px;
+
+    text-align: center;
+}
+
+#sendOfferMessage:empty {
+    display: none;
+}
+
+#sendOfferMessage.error {
+    background-color: #fee2e2;
+    color: #dc2626;
+
+    border-radius: 8px;
+
+    padding: 12px;
+}
+
+#sendOfferMessage.success {
+    background-color: #dcfce7;
+    color: #15803d;
+
+    border-radius: 8px;
+
+    padding: 12px;
+}
+
+
+/* =====================================
+   MODAL İŞLEM BUTONLARI
+===================================== */
+
+.incoming-detail-footer,
+.send-offer-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+
+    border-top: 1px solid #e2e8f0;
+
+    padding: 20px 30px;
+
+    flex-shrink: 0;
+}
+
+.incoming-detail-close,
+.incoming-detail-offer,
+.cancel-send-offer-btn,
+.confirm-send-offer-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border-radius: 9px;
+
+    padding: 12px 22px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+
+/* Kapat ve Vazgeç Butonları */
+
+.incoming-detail-close,
+.cancel-send-offer-btn {
+    background-color: #f1f5f9;
+    color: #475569;
+
+    border: 1px solid #e2e8f0;
+}
+
+.incoming-detail-close:hover,
+.cancel-send-offer-btn:hover {
+    background-color: #e2e8f0;
+}
+
+
+/* Teklif Gönderme Butonları */
+
+.incoming-detail-offer,
+.confirm-send-offer-btn {
+    background-color: #2563eb;
+    color: #ffffff;
+
+    border: 1px solid #2563eb;
+}
+
+.incoming-detail-offer:hover:not(:disabled),
+.confirm-send-offer-btn:hover:not(:disabled) {
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.incoming-detail-offer:disabled,
+.confirm-send-offer-btn:disabled {
+    background-color: #e2e8f0;
+    color: #64748b;
+
+    border-color: #cbd5e1;
+
+    cursor: not-allowed;
+}
+
+
+/* =====================================
+   RESPONSIVE TASARIM
+===================================== */
+
+
+/* 22. Tablet Ekranları */
+
+@media (max-width: 992px) {
+
+    .incoming-requests-header h2 {
+        font-size: 25px;
+    }
+
+    .incoming-stats {
+        gap: 15px;
+    }
+
+    .incoming-stat-card {
+        padding: 20px;
+    }
+
+    .incoming-toolbar,
+    .incoming-request-card {
+        padding: 20px;
+    }
+
+}
+
+
+/* 23. Telefon Ekranları */
+
+@media (max-width: 768px) {
+
+    .incoming-requests-header h2 {
+        font-size: 23px;
+    }
+
+    .incoming-stats {
+        gap: 12px;
+    }
+
+    .incoming-stat-card {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .incoming-stat-icon {
+        width: 42px;
+        height: 42px;
+
+        font-size: 19px;
+    }
+
+    .incoming-stat-info p {
+        font-size: 13px;
+    }
+
+    .incoming-stat-info h3 {
+        font-size: 26px;
+    }
+
+    .incoming-stat-info small {
+        font-size: 11px;
+    }
+
+    .incoming-toolbar,
+    .incoming-request-card {
+        padding: 18px;
+    }
+
+    .incoming-card-icon {
+        width: 55px;
+        height: 55px;
+
+        font-size: 24px;
+    }
+
+    .incoming-card-info h3 {
+        font-size: 18px;
+    }
+
+    .incoming-card-meta {
+        gap: 10px 15px;
+    }
+
+    .incoming-card-meta span {
+        font-size: 12px;
+    }
+
+    .incoming-detail-header,
+    .send-offer-header {
+        padding: 20px;
+    }
+
+    .incoming-detail-body,
+    .send-offer-body {
+        padding: 20px;
+    }
+
+    .incoming-detail-footer,
+    .send-offer-footer {
+        padding: 18px 20px;
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* 24. Küçük Telefon Ekranları */
+
+@media (max-width: 480px) {
+
+    /* Sayfa Başlığı */
+
+    .incoming-requests-header {
+        margin-bottom: 20px;
+    }
+
+    .incoming-requests-header h2 {
+        font-size: 21px;
+    }
+
+    .incoming-requests-header p {
+        font-size: 13px;
+    }
+
+
+    /* İstatistik Kartları */
+
+    .incoming-stats {
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .incoming-stat-card {
+        flex-direction: row;
+        align-items: center;
+
+        gap: 15px;
+        padding: 15px;
+
+        border-radius: 12px;
+    }
+
+    .incoming-stat-info {
+        flex: 1;
+    }
+
+    .incoming-stat-info h3 {
+        font-size: 24px;
+        margin: 2px 0;
+    }
+
+
+    /* Arama ve Filtreleme */
+
+    .incoming-toolbar {
+        padding: 15px;
+
+        border-radius: 12px;
+    }
+
+    .incoming-search {
+        padding: 12px;
+
+        gap: 10px;
+    }
+
+    .incoming-search input {
+        font-size: 16px;
+    }
+
+    .incoming-filters {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 8px;
+    }
+
+    .incoming-filter-btn {
+        min-height: 44px;
+
+        padding: 10px 8px;
+
+        font-size: 12px;
+    }
+
+    .incoming-filter-btn:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .incoming-toolbar-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 12px;
+    }
+
+    #incomingResultCount {
+        font-size: 12px;
+    }
+
+    .incoming-sort {
+        width: 100%;
+    }
+
+    .incoming-sort select {
+        flex: 1;
+        min-width: 0;
+
+        font-size: 16px;
+    }
+
+
+    /* Talep Kartları */
+
+    .incoming-request-list {
+        gap: 15px;
+    }
+
+    .incoming-request-card {
+        padding: 15px;
+
+        border-radius: 12px;
+    }
+
+    .incoming-card-top {
+        padding-bottom: 15px;
+        margin-bottom: 15px;
+    }
+
+    .incoming-request-id {
+        font-size: 12px;
+    }
+
+    .incoming-card-header {
+        gap: 12px;
+
+        margin-bottom: 15px;
+    }
+
+    .incoming-card-icon {
+        width: 48px;
+        height: 48px;
+
+        border-radius: 10px;
+
+        font-size: 21px;
+    }
+
+    .incoming-card-info h3 {
+        font-size: 17px;
+    }
+
+    .incoming-card-info p {
+        font-size: 12px;
+    }
+
+    .incoming-card-meta {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 10px;
+    }
+
+    .incoming-card-description {
+        padding: 12px;
+
+        margin-bottom: 15px;
+    }
+
+    .incoming-card-description h4 {
+        font-size: 13px;
+    }
+
+    .incoming-card-description p {
+        font-size: 13px;
+    }
+
+
+    /* Talep Kartı Butonları */
+
+    .incoming-card-actions {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 10px;
+        padding-top: 15px;
+    }
+
+    .incoming-detail-btn,
+    .send-offer-btn {
+        width: 100%;
+        min-height: 44px;
+
+        padding: 12px;
+
+        font-size: 13px;
+    }
+
+
+    /* Boş Sonuç Alanı */
+
+    .empty-incoming-requests {
+        padding: 35px 15px;
+    }
+
+    .empty-incoming-requests > i {
+        font-size: 40px;
+    }
+
+    .empty-incoming-requests h3 {
+        font-size: 18px;
+    }
+
+    .empty-incoming-requests p {
+        font-size: 13px;
+    }
+
+    .reset-incoming-filter-btn {
+        width: 100%;
+        min-height: 44px;
+    }
+
+
+    /* =====================================
+       MOBİL MODAL PENCERELERİ
+    ===================================== */
+
+    .incoming-detail-modal,
+    .send-offer-modal {
+        padding: 10px;
+    }
+
+    .incoming-detail-content,
+    .send-offer-content {
+        max-height: calc(100vh - 20px);
+        max-height: calc(100dvh - 20px);
+
+        border-radius: 14px;
+    }
+
+    .incoming-detail-header,
+    .send-offer-header {
+        padding: 18px 15px;
+
+        gap: 10px;
+    }
+
+    .incoming-detail-header h2,
+    .send-offer-header h2 {
+        font-size: 20px;
+    }
+
+    .send-offer-header p {
+        font-size: 12px;
+    }
+
+    .close-incoming-detail-btn,
+    .close-send-offer-btn {
+        width: 44px;
+        height: 44px;
+
+        font-size: 16px;
+    }
+
+    .incoming-detail-body,
+    .send-offer-body {
+        padding: 15px;
+    }
+
+
+    /* Talep Detayları */
+
+    .incoming-detail-grid {
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .incoming-detail-item {
+        padding: 14px;
+    }
+
+    .incoming-detail-item span {
+        font-size: 12px;
+    }
+
+    .incoming-detail-item strong {
+        font-size: 14px;
+    }
+
+    .incoming-detail-description,
+    .incoming-detail-location,
+    .incoming-detail-photo {
+        padding: 14px;
+    }
+
+    .incoming-detail-description h3,
+    .incoming-detail-location h3,
+    .incoming-detail-photo h3 {
+        font-size: 14px;
+    }
+
+    .incoming-detail-description p,
+    .incoming-detail-location p {
+        font-size: 13px;
+    }
+
+
+    /* Teklif Formu */
+
+    .send-offer-summary {
+        padding: 14px;
+        margin-bottom: 20px;
+    }
+
+    .send-offer-summary h3 {
+        font-size: 16px;
+    }
+
+    .offer-form-group {
+        margin-bottom: 18px;
+    }
+
+    .offer-form-group label {
+        font-size: 13px;
+    }
+
+    .offer-form-group input,
+    .offer-form-group select,
+    .offer-form-group textarea {
+        font-size: 16px;
+
+        padding: 12px;
+    }
+
+    .offer-amount-wrapper input {
+        padding-right: 50px;
+    }
+
+    .send-offer-notice {
+        padding: 12px;
+    }
+
+    .send-offer-notice p {
+        font-size: 12px;
+    }
+
+
+    /* Modal Alt Butonları */
+
+    .incoming-detail-footer,
+    .send-offer-footer {
+        flex-direction: column;
+        align-items: stretch;
+
+        padding: 15px;
+
+        gap: 10px;
+    }
+
+    .incoming-detail-close,
+    .incoming-detail-offer,
+    .cancel-send-offer-btn,
+    .confirm-send-offer-btn {
+        width: 100%;
+        min-height: 44px;
+
+        padding: 12px;
+
+        font-size: 13px;
+    }
+
+}
+
+
+/* =====================================
+   ERİŞİLEBİLİRLİK
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .incoming-stat-card:hover,
+    .send-offer-btn:hover {
+        transform: none;
+    }
+
+}
+
+
+
+/* =====================================
+   TEKLİFLERİM BÖLÜMÜ
+===================================== */
+
+.my-offers-container {
+    width: 100%;
+}
+
+
+/* 1. Sayfa Başlığı */
+
+.my-offers-header {
+    margin-bottom: 25px;
+}
+
+.my-offers-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #172554;
+
+    margin-bottom: 5px;
+}
+
+.my-offers-header p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+
+/* =====================================
+   İSTATİSTİK KARTLARI
+===================================== */
+
+.my-offer-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+
+    margin-bottom: 25px;
+}
+
+.my-offer-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    padding: 22px;
+
+    transition: 0.3s;
+}
+
+.my-offer-stat-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+}
+
+
+/* 2. İstatistik İkonları */
+
+.my-offer-stat-icon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    font-size: 22px;
+
+    flex-shrink: 0;
+}
+
+.my-offer-stat-icon.blue {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.my-offer-stat-icon.orange {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+.my-offer-stat-icon.green {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.my-offer-stat-icon.red {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+
+/* 3. İstatistik Bilgileri */
+
+.my-offer-stat-info {
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.my-offer-stat-info p {
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.my-offer-stat-info h3 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #172554;
+
+    margin: 5px 0;
+}
+
+.my-offer-stat-info small {
+    font-size: 12px;
+    color: #64748b;
+}
+
+
+/* =====================================
+   ARAMA VE FİLTRELEME
+===================================== */
+
+.my-offers-toolbar {
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+
+/* 4. Arama Alanı */
+
+.my-offer-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+
+    padding: 13px 16px;
+    margin-bottom: 20px;
+
+    transition: 0.25s;
+}
+
+.my-offer-search i {
+    font-size: 17px;
+    color: #94a3b8;
+}
+
+.my-offer-search input {
+    width: 100%;
+    min-width: 0;
+
+    background: transparent;
+
+    border: none;
+    outline: none;
+
+    font-size: 14px;
+    color: #172554;
+}
+
+.my-offer-search input::placeholder {
+    color: #94a3b8;
+}
+
+.my-offer-search:focus-within {
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.my-offer-search:focus-within i {
+    color: #2563eb;
+}
+
+
+/* 5. Filtre Butonları */
+
+.my-offer-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+.my-offer-filter-btn {
+    background-color: #f1f5f9;
+    color: #64748b;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    padding: 10px 18px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.my-offer-filter-btn:hover {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.my-offer-filter-btn.active {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+
+/* 6. Sonuç Sayısı ve Sıralama */
+
+.my-offers-toolbar-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    border-top: 1px solid #e2e8f0;
+
+    padding-top: 18px;
+}
+
+#myOfferResultCount {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.my-offer-sort {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.my-offer-sort label {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.my-offer-sort select {
+    background-color: #ffffff;
+    color: #172554;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    padding: 9px 12px;
+
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+.my-offer-sort select:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+
+/* =====================================
+   DİNAMİK TEKLİF KARTLARI
+===================================== */
+
+.my-offer-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+}
+
+.my-offer-card {
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+
+    padding: 25px;
+
+    transition: 0.3s;
+}
+
+.my-offer-card:hover {
+    border-color: #bfdbfe;
+
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.06);
+}
+
+.my-offer-card[data-status="accepted"] {
+    border-color: #bbf7d0;
+}
+
+.my-offer-card[data-status="withdrawn"] {
+    background-color: #f8fafc;
+}
+
+
+/* 7. Kart Üst Bilgileri */
+
+.my-offer-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+}
+
+.my-offer-id {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.my-offer-id i {
+    color: #2563eb;
+}
+
+
+/* =====================================
+   TEKLİF DURUM ETİKETLERİ
+===================================== */
+
+.my-offer-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    border-radius: 30px;
+
+    padding: 6px 12px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* Bekleyen Teklif */
+
+.my-offer-status.pending {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+
+/* Kabul Edilen Teklif */
+
+.my-offer-status.accepted {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+
+/* Reddedilen Teklif */
+
+.my-offer-status.rejected {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+
+/* Geri Çekilen Teklif */
+
+.my-offer-status.withdrawn {
+    background-color: #e2e8f0;
+    color: #475569;
+}
+
+
+/* =====================================
+   TEKLİF KARTI İÇERİĞİ
+===================================== */
+
+.my-offer-card-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    margin-bottom: 20px;
+}
+
+
+/* 8. Hizmet İkonu */
+
+.my-offer-card-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        #eff6ff,
+        #dbeafe
+    );
+
+    color: #2563eb;
+
+    border: 1px solid #bfdbfe;
+    border-radius: 14px;
+
+    font-size: 27px;
+
+    flex-shrink: 0;
+}
+
+
+/* 9. Hizmet Bilgileri */
+
+.my-offer-card-info {
+    flex: 1;
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.my-offer-card-info h3 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #172554;
+
+    margin-bottom: 5px;
+}
+
+.my-offer-card-info p {
+    font-size: 13px;
+    color: #64748b;
+
+    margin-bottom: 4px;
+}
+
+.my-offer-card-info p i {
+    color: #2563eb;
+
+    margin-right: 5px;
+}
+
+.my-offer-request-id {
+    font-size: 12px;
+    font-weight: 600;
+    color: #2563eb;
+}
+
+
+/* 10. Teklif Tutarı */
+
+.my-offer-price {
+    text-align: right;
+
+    flex-shrink: 0;
+
+    padding-left: 20px;
+
+    border-left: 1px solid #e2e8f0;
+}
+
+.my-offer-price small {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.my-offer-price h3 {
+    font-size: 27px;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+
+/* 11. Hizmet Süresi ve Tarihi */
+
+.my-offer-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+
+    background-color: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.my-offer-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 13px;
+    color: #64748b;
+
+    overflow-wrap: anywhere;
+}
+
+.my-offer-meta i {
+    color: #2563eb;
+
+    flex-shrink: 0;
+}
+
+
+/* 12. Teklif Açıklaması */
+
+.my-offer-description {
+    background-color: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.my-offer-description h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #172554;
+
+    margin-bottom: 8px;
+}
+
+.my-offer-description p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #64748b;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================
+   TEKLİF KARTI BUTONLARI
+===================================== */
+
+.my-offer-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    border-top: 1px solid #e2e8f0;
+
+    padding-top: 20px;
+}
+
+.my-offer-detail-btn,
+.withdraw-my-offer-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border-radius: 9px;
+
+    padding: 12px 20px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+
+/* 13. Detayları Gör Butonu */
+
+.my-offer-detail-btn {
+    background-color: #eff6ff;
+    color: #2563eb;
+
+    border: 1px solid #dbeafe;
+}
+
+.my-offer-detail-btn:hover {
+    background-color: #dbeafe;
+    border-color: #bfdbfe;
+}
+
+
+/* 14. Teklifi Geri Çek Butonu */
+
+.withdraw-my-offer-btn {
+    background-color: #fef2f2;
+    color: #dc2626;
+
+    border: 1px solid #fecaca;
+}
+
+.withdraw-my-offer-btn:hover:not(:disabled) {
+    background-color: #dc2626;
+    color: #ffffff;
+
+    border-color: #dc2626;
+}
+
+.withdraw-my-offer-btn:disabled {
+    background-color: #e2e8f0;
+    color: #64748b;
+
+    border-color: #cbd5e1;
+
+    cursor: not-allowed;
+}
+
+
+/* =====================================
+   İŞLEM MESAJLARI
+===================================== */
+
+.my-offer-message {
+    font-size: 14px;
+    line-height: 1.6;
+
+    border-radius: 10px;
+
+    margin-bottom: 20px;
+}
+
+.my-offer-message:empty {
+    display: none;
+}
+
+.my-offer-message.success {
+    background-color: #dcfce7;
+    color: #15803d;
+
+    border: 1px solid #bbf7d0;
+
+    padding: 15px;
+}
+
+.my-offer-message.error {
+    background-color: #fee2e2;
+    color: #dc2626;
+
+    border: 1px solid #fecaca;
+
+    padding: 15px;
+}
+
+
+/* =====================================
+   TEKLİF BULUNAMADI ALANI
+===================================== */
+
+.empty-my-offers {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    padding: 55px 20px;
+
+    text-align: center;
+}
+
+.empty-my-offers > i {
+    font-size: 50px;
+    color: #cbd5e1;
+
+    margin-bottom: 10px;
+}
+
+.empty-my-offers h3 {
+    font-size: 21px;
+    color: #172554;
+}
+
+.empty-my-offers p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.empty-my-offers-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 10px;
+}
+
+.reset-my-offer-filter-btn,
+.browse-requests-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border-radius: 8px;
+
+    padding: 12px 18px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.reset-my-offer-filter-btn {
+    background-color: #f1f5f9;
+    color: #475569;
+
+    border: 1px solid #e2e8f0;
+}
+
+.reset-my-offer-filter-btn:hover {
+    background-color: #e2e8f0;
+}
+
+.browse-requests-btn {
+    background-color: #2563eb;
+    color: #ffffff;
+
+    border: 1px solid #2563eb;
+}
+
+.browse-requests-btn:hover {
+    background-color: #1d4ed8;
+}
+
+
+/* =====================================
+   MODAL PENCERELERİ
+===================================== */
+
+.my-offer-detail-modal,
+.withdraw-offer-modal {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(15, 23, 42, 0.6);
+
+    backdrop-filter: blur(4px);
+
+    padding: 20px;
+}
+
+.my-offer-detail-modal {
+    z-index: 2300;
+}
+
+.withdraw-offer-modal {
+    z-index: 2400;
+}
+
+
+/* =====================================
+   TEKLİF DETAY PENCERESİ
+===================================== */
+
+.my-offer-detail-content {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 650px;
+
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+
+    background-color: #ffffff;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+
+    animation: technicianFadeIn 0.3s ease;
+}
+
+
+/* 15. Modal Başlığı */
+
+.my-offer-detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    padding: 25px 30px;
+
+    flex-shrink: 0;
+}
+
+#myOfferDetailId {
+    display: inline-block;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: #2563eb;
+
+    margin-bottom: 5px;
+}
+
+.my-offer-detail-header h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #172554;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 16. Kapatma Butonu */
+
+.close-my-offer-detail-btn {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #f1f5f9;
+    color: #64748b;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 18px;
+
+    flex-shrink: 0;
+
+    transition: 0.25s;
+}
+
+.close-my-offer-detail-btn:hover {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+
+/* 17. Modal İçeriği */
+
+.my-offer-detail-body {
+    padding: 25px 30px;
+
+    overflow-y: auto;
+
+    flex: 1;
+    min-height: 0;
+}
+
+.my-offer-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.my-offer-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    background-color: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    padding: 18px;
+}
+
+.my-offer-detail-item span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.my-offer-detail-item strong {
+    font-size: 15px;
+    font-weight: 600;
+    color: #172554;
+
+    overflow-wrap: anywhere;
+}
+
+#myOfferDetailAmount {
+    color: #2563eb;
+}
+
+
+/* 18. Teklif Açıklaması */
+
+.my-offer-detail-description {
+    background-color: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.my-offer-detail-description h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 15px;
+    color: #172554;
+
+    margin-bottom: 10px;
+}
+
+.my-offer-detail-description h3 i {
+    color: #2563eb;
+}
+
+.my-offer-detail-description p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #64748b;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* 19. Bilgilendirme Alanı */
+
+.my-offer-detail-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    background-color: #eff6ff;
+
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+
+    padding: 15px;
+}
+
+.my-offer-detail-notice i {
+    color: #2563eb;
+
+    margin-top: 3px;
+
+    flex-shrink: 0;
+}
+
+.my-offer-detail-notice p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #1d4ed8;
+}
+
+
+/* 20. Modal Alt Butonları */
+
+.my-offer-detail-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    border-top: 1px solid #e2e8f0;
+
+    padding: 20px 30px;
+
+    flex-shrink: 0;
+}
+
+.my-offer-detail-close {
+    background-color: #f1f5f9;
+    color: #475569;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+
+    padding: 12px 22px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.my-offer-detail-close:hover {
+    background-color: #e2e8f0;
+}
+
+
+/* =====================================
+   TEKLİF GERİ ÇEKME PENCERESİ
+===================================== */
+
+.withdraw-offer-content {
+    width: 100%;
+    max-width: 450px;
+
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+
+    background-color: #ffffff;
+
+    border-radius: 18px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    overflow-y: auto;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+
+    animation: technicianFadeIn 0.3s ease;
+}
+
+
+/* 21. Uyarı İkonu */
+
+.withdraw-offer-icon {
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #fee2e2;
+    color: #dc2626;
+
+    border-radius: 50%;
+
+    font-size: 32px;
+
+    margin: 0 auto 20px;
+}
+
+.withdraw-offer-content h2 {
+    font-size: 24px;
+    color: #172554;
+
+    margin-bottom: 12px;
+}
+
+.withdraw-offer-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #64748b;
+
+    margin-bottom: 20px;
+}
+
+
+/* 22. Teklif Özeti */
+
+.withdraw-offer-summary {
+    background-color: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    padding: 15px;
+    margin-bottom: 20px;
+
+    text-align: left;
+}
+
+.withdraw-summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.withdraw-summary-row:first-child {
+    padding-top: 0;
+}
+
+.withdraw-summary-row:last-child {
+    padding-bottom: 0;
+
+    border-bottom: none;
+}
+
+.withdraw-summary-row span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.withdraw-summary-row strong {
+    font-size: 14px;
+    color: #172554;
+
+    text-align: right;
+
+    overflow-wrap: anywhere;
+}
+
+#withdrawOfferAmount {
+    color: #2563eb;
+}
+
+
+/* 23. Uyarı Bilgilendirmesi */
+
+.withdraw-offer-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    background-color: #fffbeb;
+
+    border: 1px solid #fde68a;
+    border-radius: 9px;
+
+    padding: 14px;
+    margin-bottom: 20px;
+
+    text-align: left;
+}
+
+.withdraw-offer-notice i {
+    color: #d97706;
+
+    margin-top: 3px;
+
+    flex-shrink: 0;
+}
+
+.withdraw-offer-notice p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #92400e;
+}
+
+
+/* 24. Geri Çekme İşlem Butonları */
+
+.withdraw-offer-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.cancel-withdraw-offer-btn,
+.confirm-withdraw-offer-btn {
+    flex: 1;
+
+    border: none;
+    border-radius: 9px;
+
+    padding: 13px 15px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.cancel-withdraw-offer-btn {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.cancel-withdraw-offer-btn:hover {
+    background-color: #e2e8f0;
+}
+
+.confirm-withdraw-offer-btn {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+.confirm-withdraw-offer-btn:hover {
+    background-color: #b91c1c;
+}
+
+
+/* =====================================
+   RESPONSIVE TASARIM
+===================================== */
+
+
+/* 25. Küçük Masaüstü Ekranları */
+
+@media (max-width: 1200px) {
+
+    .my-offer-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* 26. Tablet Ekranları */
+
+@media (max-width: 992px) {
+
+    .my-offers-header h2 {
+        font-size: 25px;
+    }
+
+    .my-offer-stats {
+        gap: 15px;
+    }
+
+    .my-offer-stat-card {
+        padding: 20px;
+    }
+
+    .my-offers-toolbar,
+    .my-offer-card {
+        padding: 20px;
+    }
+
+}
+
+
+/* 27. Telefon Ekranları */
+
+@media (max-width: 768px) {
+
+    .my-offers-header h2 {
+        font-size: 23px;
+    }
+
+    .my-offer-stat-card {
+        padding: 18px;
+    }
+
+    .my-offer-stat-info h3 {
+        font-size: 26px;
+    }
+
+    .my-offers-toolbar,
+    .my-offer-card {
+        padding: 18px;
+    }
+
+    .my-offer-card-header {
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .my-offer-card-icon {
+        width: 55px;
+        height: 55px;
+
+        font-size: 23px;
+    }
+
+    .my-offer-card-info h3 {
+        font-size: 18px;
+    }
+
+    .my-offer-price h3 {
+        font-size: 23px;
+    }
+
+    .my-offer-detail-header,
+    .my-offer-detail-body {
+        padding: 20px;
+    }
+
+    .my-offer-detail-footer {
+        padding: 18px 20px;
+    }
+
+}
+
+
+/* 28. Küçük Telefon Ekranları */
+
+@media (max-width: 480px) {
+
+    /* Sayfa Başlığı */
+
+    .my-offers-header {
+        margin-bottom: 20px;
+    }
+
+    .my-offers-header h2 {
+        font-size: 21px;
+    }
+
+    .my-offers-header p {
+        font-size: 13px;
+    }
+
+
+    /* İstatistik Kartları */
+
+    .my-offer-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .my-offer-stat-card {
+        padding: 14px;
+        gap: 10px;
+
+        border-radius: 12px;
+    }
+
+    .my-offer-stat-icon {
+        width: 40px;
+        height: 40px;
+
+        font-size: 18px;
+
+        border-radius: 9px;
+    }
+
+    .my-offer-stat-info p {
+        font-size: 12px;
+    }
+
+    .my-offer-stat-info h3 {
+        font-size: 24px;
+    }
+
+    .my-offer-stat-info small {
+        font-size: 11px;
+    }
+
+
+    /* Arama ve Filtreleme */
+
+    .my-offers-toolbar {
+        padding: 15px;
+
+        border-radius: 12px;
+    }
+
+    .my-offer-search {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .my-offer-search input {
+        font-size: 16px;
+    }
+
+    .my-offer-filters {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 8px;
+    }
+
+    .my-offer-filter-btn {
+        min-height: 44px;
+
+        padding: 10px 8px;
+
+        font-size: 12px;
+    }
+
+    .my-offer-filter-btn:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .my-offers-toolbar-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 12px;
+    }
+
+    #myOfferResultCount {
+        font-size: 12px;
+    }
+
+    .my-offer-sort {
+        width: 100%;
+    }
+
+    .my-offer-sort select {
+        flex: 1;
+        min-width: 0;
+
+        font-size: 16px;
+    }
+
+
+    /* Teklif Kartları */
+
+    .my-offer-list {
+        gap: 15px;
+    }
+
+    .my-offer-card {
+        padding: 15px;
+
+        border-radius: 12px;
+    }
+
+    .my-offer-card-top {
+        padding-bottom: 15px;
+        margin-bottom: 15px;
+    }
+
+    .my-offer-id,
+    .my-offer-status {
+        font-size: 11px;
+    }
+
+    .my-offer-card-header {
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr);
+
+        gap: 12px;
+    }
+
+    .my-offer-card-icon {
+        width: 48px;
+        height: 48px;
+
+        font-size: 21px;
+
+        border-radius: 10px;
+    }
+
+    .my-offer-card-info h3 {
+        font-size: 17px;
+    }
+
+    .my-offer-card-info p {
+        font-size: 12px;
+    }
+
+
+    /* Teklif Tutarı */
+
+    .my-offer-price {
+        grid-column: 1 / -1;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+
+        background-color: #eff6ff;
+
+        border: none;
+        border-radius: 9px;
+
+        padding: 12px;
+
+        text-align: left;
+    }
+
+    .my-offer-price h3 {
+        font-size: 22px;
+    }
+
+
+    /* Teklif Bilgileri */
+
+    .my-offer-meta {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 10px;
+
+        padding: 12px;
+        margin-bottom: 15px;
+    }
+
+    .my-offer-meta span {
+        font-size: 12px;
+    }
+
+    .my-offer-description {
+        padding: 12px;
+        margin-bottom: 15px;
+    }
+
+    .my-offer-description h4,
+    .my-offer-description p {
+        font-size: 13px;
+    }
+
+
+    /* İşlem Butonları */
+
+    .my-offer-card-actions {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 10px;
+        padding-top: 15px;
+    }
+
+    .my-offer-detail-btn,
+    .withdraw-my-offer-btn {
+        width: 100%;
+        min-height: 44px;
+
+        padding: 12px;
+    }
+
+
+    /* Boş Sonuç Alanı */
+
+    .empty-my-offers {
+        padding: 35px 15px;
+    }
+
+    .empty-my-offers > i {
+        font-size: 40px;
+    }
+
+    .empty-my-offers h3 {
+        font-size: 18px;
+    }
+
+    .empty-my-offers p {
+        font-size: 13px;
+    }
+
+    .empty-my-offers-actions {
+        width: 100%;
+
+        flex-direction: column;
+    }
+
+    .reset-my-offer-filter-btn,
+    .browse-requests-btn {
+        width: 100%;
+        min-height: 44px;
+    }
+
+
+    /* İşlem Mesajları */
+
+    .my-offer-message {
+        font-size: 13px;
+    }
+
+
+    /* =====================================
+       MOBİL MODAL PENCERELERİ
+    ===================================== */
+
+    .my-offer-detail-modal,
+    .withdraw-offer-modal {
+        padding: 10px;
+    }
+
+    .my-offer-detail-content,
+    .withdraw-offer-content {
+        max-height: calc(100vh - 20px);
+        max-height: calc(100dvh - 20px);
+
+        border-radius: 14px;
+    }
+
+
+    /* Teklif Detay Penceresi */
+
+    .my-offer-detail-header {
+        padding: 18px 15px;
+    }
+
+    .my-offer-detail-header h2 {
+        font-size: 20px;
+    }
+
+    .close-my-offer-detail-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .my-offer-detail-body {
+        padding: 15px;
+    }
+
+    .my-offer-detail-grid {
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .my-offer-detail-item {
+        padding: 14px;
+    }
+
+    .my-offer-detail-item span {
+        font-size: 12px;
+    }
+
+    .my-offer-detail-item strong {
+        font-size: 14px;
+    }
+
+    .my-offer-detail-description {
+        padding: 14px;
+    }
+
+    .my-offer-detail-description p {
+        font-size: 13px;
+    }
+
+    .my-offer-detail-notice {
+        padding: 12px;
+    }
+
+    .my-offer-detail-notice p {
+        font-size: 12px;
+    }
+
+    .my-offer-detail-footer {
+        flex-direction: column;
+        align-items: stretch;
+
+        padding: 15px;
+
+        gap: 10px;
+    }
+
+    .my-offer-detail-close {
+        width: 100%;
+        min-height: 44px;
+    }
+
+
+    /* Teklif Geri Çekme Penceresi */
+
+    .withdraw-offer-content {
+        padding: 25px 18px;
+    }
+
+    .withdraw-offer-icon {
+        width: 65px;
+        height: 65px;
+
+        font-size: 27px;
+    }
+
+    .withdraw-offer-content h2 {
+        font-size: 21px;
+    }
+
+    .withdraw-offer-text {
+        font-size: 13px;
+    }
+
+    .withdraw-summary-row span {
+        font-size: 12px;
+    }
+
+    .withdraw-summary-row strong {
+        font-size: 13px;
+    }
+
+    .withdraw-offer-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .cancel-withdraw-offer-btn,
+    .confirm-withdraw-offer-btn {
+        width: 100%;
+        min-height: 44px;
+    }
+
+}
+
+
+/* 29. Çok Küçük Telefon Ekranları */
+
+@media (max-width: 360px) {
+
+    .my-offer-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .my-offer-stat-card {
+        flex-direction: row;
+        align-items: center;
+
+        gap: 15px;
+    }
+
+    .my-offer-stat-info {
+        flex: 1;
+    }
+
+    .my-offer-filters {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =====================================
+   ERİŞİLEBİLİRLİK
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .my-offer-stat-card:hover {
+        transform: none;
+    }
+
+}
+
+
+/* =====================================
+   USTA PANELİ - RANDEVULARIM
+===================================== */
+
+.technician-appointments-container {
+    width: 100%;
+}
+
+
+/* 1. Sayfa Başlığı */
+
+.technician-appointments-header {
+    margin-bottom: 25px;
+}
+
+.technician-appointments-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #172554;
+
+    margin-bottom: 5px;
+}
+
+.technician-appointments-header p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+
+/* =====================================
+   İSTATİSTİK KARTLARI
+===================================== */
+
+.technician-appointment-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+
+    margin-bottom: 25px;
+}
+
+.technician-appointment-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    padding: 22px;
+
+    transition: 0.3s;
+}
+
+.technician-appointment-stat-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+}
+
+
+/* 2. İstatistik İkonları */
+
+.technician-appointment-stat-icon {
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    font-size: 22px;
+
+    flex-shrink: 0;
+}
+
+.technician-appointment-stat-icon.blue {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.technician-appointment-stat-icon.orange {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+.technician-appointment-stat-icon.purple {
+    background-color: #ede9fe;
+    color: #7c3aed;
+}
+
+.technician-appointment-stat-icon.green {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+
+/* 3. İstatistik Bilgileri */
+
+.technician-appointment-stat-info {
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.technician-appointment-stat-info p {
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.technician-appointment-stat-info h3 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #172554;
+
+    margin: 5px 0;
+}
+
+.technician-appointment-stat-info small {
+    font-size: 12px;
+    color: #64748b;
+}
+
+
+/* =====================================
+   ARAMA VE FİLTRELEME
+===================================== */
+
+.technician-appointments-toolbar {
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+
+/* 4. Arama Alanı */
+
+.technician-appointment-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+
+    padding: 13px 16px;
+    margin-bottom: 20px;
+
+    transition: 0.25s;
+}
+
+.technician-appointment-search > i {
+    font-size: 17px;
+    color: #94a3b8;
+}
+
+.technician-appointment-search input {
+    width: 100%;
+    min-width: 0;
+
+    background: transparent;
+
+    border: none;
+    outline: none;
+
+    font-size: 14px;
+    color: #172554;
+}
+
+.technician-appointment-search input::placeholder {
+    color: #94a3b8;
+}
+
+.technician-appointment-search:focus-within {
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.technician-appointment-search:focus-within > i {
+    color: #2563eb;
+}
+
+
+/* 5. Filtre Butonları */
+
+.technician-appointment-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+.technician-appointment-filter-btn {
+    background-color: #f1f5f9;
+    color: #64748b;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    padding: 10px 18px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.technician-appointment-filter-btn:hover {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.technician-appointment-filter-btn.active {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+
+/* 6. Sonuç Sayısı ve Sıralama */
+
+.technician-appointments-toolbar-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    border-top: 1px solid #e2e8f0;
+
+    padding-top: 18px;
+}
+
+#technicianAppointmentResultCount {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.technician-appointment-sort {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.technician-appointment-sort label {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.technician-appointment-sort select {
+    background-color: #ffffff;
+    color: #172554;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    padding: 9px 12px;
+
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+.technician-appointment-sort select:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+
+/* =====================================
+   DİNAMİK RANDEVU KARTLARI
+===================================== */
+
+.technician-appointment-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+}
+
+.technician-appointment-card {
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+
+    padding: 25px;
+
+    transition: 0.3s;
+}
+
+.technician-appointment-card:hover {
+    border-color: #bfdbfe;
+
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.06);
+}
+
+.technician-appointment-card[data-status="in-progress"] {
+    border-color: #c4b5fd;
+}
+
+.technician-appointment-card[data-status="completed"] {
+    border-color: #bbf7d0;
+}
+
+.technician-appointment-card[data-status="cancelled"] {
+    background-color: #f8fafc;
+}
+
+
+/* 7. Randevu Üst Bilgileri */
+
+.technician-appointment-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+}
+
+.technician-appointment-id {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.technician-appointment-id i {
+    color: #2563eb;
+}
+
+
+/* =====================================
+   RANDEVU DURUM ETİKETLERİ
+===================================== */
+
+.technician-appointment-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    border-radius: 30px;
+
+    padding: 6px 12px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* Yaklaşan */
+
+.technician-appointment-status.upcoming {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+
+/* Devam Eden */
+
+.technician-appointment-status.in-progress {
+    background-color: #ede9fe;
+    color: #7c3aed;
+}
+
+
+/* Tamamlanan */
+
+.technician-appointment-status.completed {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+
+/* İptal Edilen */
+
+.technician-appointment-status.cancelled {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+
+/* =====================================
+   RANDEVU KARTI İÇERİĞİ
+===================================== */
+
+.technician-appointment-card-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    margin-bottom: 20px;
+}
+
+
+/* 8. Randevu Tarih Kutusu */
+
+.technician-appointment-date-box {
+    width: 95px;
+    min-height: 105px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+
+    background: linear-gradient(
+        135deg,
+        #eff6ff,
+        #dbeafe
+    );
+
+    color: #2563eb;
+
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+
+    padding: 12px;
+
+    flex-shrink: 0;
+}
+
+.technician-appointment-date-box strong {
+    font-size: 34px;
+    line-height: 1.2;
+}
+
+.technician-appointment-date-box span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.technician-appointment-date-box small {
+    font-size: 12px;
+    color: #64748b;
+}
+
+
+/* Devam Eden Randevu Tarihi */
+
+.technician-appointment-card[data-status="in-progress"]
+.technician-appointment-date-box {
+    background: linear-gradient(
+        135deg,
+        #f5f3ff,
+        #ede9fe
+    );
+
+    color: #7c3aed;
+
+    border-color: #c4b5fd;
+}
+
+
+/* Tamamlanan Randevu Tarihi */
+
+.technician-appointment-card[data-status="completed"]
+.technician-appointment-date-box {
+    background: linear-gradient(
+        135deg,
+        #f0fdf4,
+        #dcfce7
+    );
+
+    color: #15803d;
+
+    border-color: #bbf7d0;
+}
+
+
+/* İptal Edilen Randevu Tarihi */
+
+.technician-appointment-card[data-status="cancelled"]
+.technician-appointment-date-box {
+    background: #f1f5f9;
+    color: #64748b;
+
+    border-color: #cbd5e1;
+}
+
+
+/* 9. Hizmet Bilgileri */
+
+.technician-appointment-service-info {
+    flex: 1;
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.technician-appointment-service-info h3 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #172554;
+
+    margin-bottom: 8px;
+}
+
+.technician-appointment-service-info p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 13px;
+    color: #64748b;
+
+    margin-bottom: 5px;
+}
+
+.technician-appointment-service-info p i {
+    width: 16px;
+
+    color: #2563eb;
+
+    flex-shrink: 0;
+}
+
+.technician-appointment-request-id {
+    display: inline-block;
+
+    font-size: 12px;
+    font-weight: 600;
+    color: #2563eb;
+
+    margin-bottom: 8px;
+}
+
+
+/* 10. Hizmet Tutarı */
+
+.technician-appointment-price {
+    text-align: right;
+
+    padding-left: 20px;
+
+    border-left: 1px solid #e2e8f0;
+
+    flex-shrink: 0;
+}
+
+.technician-appointment-price small {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.technician-appointment-price h3 {
+    font-size: 27px;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+
+/* 11. Randevu Ek Bilgileri */
+
+.technician-appointment-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+
+    background-color: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.technician-appointment-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 13px;
+    color: #64748b;
+
+    overflow-wrap: anywhere;
+}
+
+.technician-appointment-meta i {
+    color: #2563eb;
+
+    flex-shrink: 0;
+}
+
+
+/* 12. Kart Açıklaması */
+
+.technician-appointment-card-description {
+    background-color: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.technician-appointment-card-description h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #172554;
+
+    margin-bottom: 8px;
+}
+
+.technician-appointment-card-description p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #64748b;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================
+   RANDEVU İŞLEM BUTONLARI
+===================================== */
+
+.technician-appointment-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    border-top: 1px solid #e2e8f0;
+
+    padding-top: 20px;
+}
+
+.technician-appointment-detail-btn,
+.technician-start-service-btn,
+.technician-complete-service-btn,
+.technician-detail-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border-radius: 9px;
+
+    padding: 12px 20px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+
+/* 13. Detayları Gör */
+
+.technician-appointment-detail-btn {
+    background-color: #eff6ff;
+    color: #2563eb;
+
+    border: 1px solid #dbeafe;
+}
+
+.technician-appointment-detail-btn:hover {
+    background-color: #dbeafe;
+
+    border-color: #bfdbfe;
+}
+
+
+/* 14. Hizmeti Başlat */
+
+.technician-start-service-btn {
+    background-color: #2563eb;
+    color: #ffffff;
+
+    border: 1px solid #2563eb;
+}
+
+.technician-start-service-btn:hover:not(:disabled) {
+    background-color: #1d4ed8;
+
+    border-color: #1d4ed8;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
+}
+
+
+/* 15. Hizmeti Tamamla */
+
+.technician-complete-service-btn {
+    background-color: #16a34a;
+    color: #ffffff;
+
+    border: 1px solid #16a34a;
+}
+
+.technician-complete-service-btn:hover:not(:disabled) {
+    background-color: #15803d;
+
+    border-color: #15803d;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(22, 163, 74, 0.2);
+}
+
+
+/* Pasif Butonlar */
+
+.technician-start-service-btn:disabled,
+.technician-complete-service-btn:disabled {
+    background-color: #e2e8f0;
+    color: #64748b;
+
+    border-color: #cbd5e1;
+
+    cursor: not-allowed;
+
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* Randevu Durumuna Göre Butonları Gizleme */
+
+.technician-appointment-card:not([data-status="upcoming"])
+.technician-start-service-btn {
+    display: none;
+}
+
+.technician-appointment-card:not([data-status="in-progress"])
+.technician-complete-service-btn {
+    display: none;
+}
+
+
+/* =====================================
+   İŞLEM MESAJLARI
+===================================== */
+
+.technician-appointment-message {
+    font-size: 14px;
+    line-height: 1.6;
+
+    border-radius: 10px;
+
+    margin-bottom: 20px;
+}
+
+.technician-appointment-message:empty {
+    display: none;
+}
+
+.technician-appointment-message.success {
+    background-color: #dcfce7;
+    color: #15803d;
+
+    border: 1px solid #bbf7d0;
+
+    padding: 15px;
+}
+
+.technician-appointment-message.error {
+    background-color: #fee2e2;
+    color: #dc2626;
+
+    border: 1px solid #fecaca;
+
+    padding: 15px;
+}
+
+
+/* =====================================
+   RANDEVU BULUNAMADI ALANI
+===================================== */
+
+.empty-technician-appointments {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    padding: 55px 20px;
+
+    text-align: center;
+}
+
+.empty-technician-appointments > i {
+    font-size: 50px;
+    color: #cbd5e1;
+
+    margin-bottom: 10px;
+}
+
+.empty-technician-appointments h3 {
+    font-size: 21px;
+    color: #172554;
+}
+
+.empty-technician-appointments p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.reset-technician-appointment-btn {
+    background-color: #2563eb;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 8px;
+
+    padding: 12px 20px;
+    margin-top: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.reset-technician-appointment-btn:hover {
+    background-color: #1d4ed8;
+}
+
+
+/* =====================================
+   MODAL PENCERELERİ
+===================================== */
+
+.technician-appointment-detail-modal,
+.technician-service-confirm-modal {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(15, 23, 42, 0.6);
+
+    backdrop-filter: blur(4px);
+
+    padding: 20px;
+}
+
+.technician-appointment-detail-modal {
+    z-index: 2500;
+}
+
+.technician-service-confirm-modal {
+    z-index: 2600;
+}
+
+
+/* =====================================
+   RANDEVU DETAY PENCERESİ
+===================================== */
+
+.technician-appointment-detail-content {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 650px;
+
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+
+    background-color: #ffffff;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+
+    animation: technicianFadeIn 0.3s ease;
+}
+
+
+/* 16. Modal Başlığı */
+
+.technician-appointment-detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    padding: 25px 30px;
+
+    flex-shrink: 0;
+}
+
+#technicianDetailAppointmentId {
+    display: inline-block;
+
+    font-size: 13px;
+    font-weight: 600;
+    color: #2563eb;
+
+    margin-bottom: 5px;
+}
+
+.technician-appointment-detail-header h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #172554;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 17. Kapatma Butonu */
+
+.close-technician-appointment-detail {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #f1f5f9;
+    color: #64748b;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 18px;
+
+    flex-shrink: 0;
+
+    transition: 0.25s;
+}
+
+.close-technician-appointment-detail:hover {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+
+/* 18. Modal İçeriği */
+
+.technician-appointment-detail-body {
+    padding: 25px 30px;
+
+    overflow-y: auto;
+
+    flex: 1;
+    min-height: 0;
+}
+
+.technician-appointment-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.technician-appointment-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    background-color: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    padding: 18px;
+}
+
+.technician-appointment-detail-item span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.technician-appointment-detail-item strong {
+    font-size: 15px;
+    font-weight: 600;
+    color: #172554;
+
+    overflow-wrap: anywhere;
+}
+
+#technicianDetailPrice {
+    color: #2563eb;
+}
+
+
+/* 19. Hizmet Açıklaması ve Adres */
+
+.technician-appointment-description,
+.technician-appointment-address {
+    background-color: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.technician-appointment-description h3,
+.technician-appointment-address h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 15px;
+    font-weight: 600;
+    color: #172554;
+
+    margin-bottom: 10px;
+}
+
+.technician-appointment-description h3 i,
+.technician-appointment-address h3 i {
+    color: #2563eb;
+}
+
+.technician-appointment-description p,
+.technician-appointment-address p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #64748b;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* 20. Durum Bilgilendirmesi */
+
+.technician-appointment-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    background-color: #eff6ff;
+
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+
+    padding: 15px;
+}
+
+.technician-appointment-notice > i {
+    color: #2563eb;
+
+    margin-top: 3px;
+
+    flex-shrink: 0;
+}
+
+.technician-appointment-notice p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #1d4ed8;
+}
+
+
+/* 21. Modal Alt Butonları */
+
+.technician-appointment-detail-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    border-top: 1px solid #e2e8f0;
+
+    padding: 20px 30px;
+
+    flex-shrink: 0;
+}
+
+.technician-detail-close-btn {
+    background-color: #f1f5f9;
+    color: #475569;
+
+    border: 1px solid #e2e8f0;
+}
+
+.technician-detail-close-btn:hover {
+    background-color: #e2e8f0;
+}
+
+
+/* =====================================
+   HİZMET İŞLEMİ ONAY PENCERESİ
+===================================== */
+
+.technician-service-confirm-content {
+    width: 100%;
+    max-width: 450px;
+
+    max-height: calc(100vh - 40px);
+    max-height: calc(100dvh - 40px);
+
+    background-color: #ffffff;
+
+    border-radius: 18px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    overflow-y: auto;
+
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+
+    animation: technicianFadeIn 0.3s ease;
+}
+
+
+/* 22. İşlem İkonu */
+
+.technician-service-confirm-icon {
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #dbeafe;
+    color: #2563eb;
+
+    border-radius: 50%;
+
+    font-size: 30px;
+
+    margin: 0 auto 20px;
+}
+
+
+/* Hizmeti Tamamlama Modu */
+
+.technician-service-confirm-modal.complete-mode
+.technician-service-confirm-icon {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+
+/* 23. Başlık ve Açıklama */
+
+#technicianServiceConfirmTitle {
+    font-size: 24px;
+    font-weight: 700;
+    color: #172554;
+
+    margin-bottom: 12px;
+}
+
+#technicianServiceConfirmText {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #64748b;
+
+    margin-bottom: 20px;
+}
+
+
+/* 24. Hizmet Özeti */
+
+.technician-service-confirm-summary {
+    background-color: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    padding: 15px;
+    margin-bottom: 20px;
+
+    text-align: left;
+}
+
+.technician-service-summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.technician-service-summary-row:first-child {
+    padding-top: 0;
+}
+
+.technician-service-summary-row:last-child {
+    padding-bottom: 0;
+
+    border-bottom: none;
+}
+
+.technician-service-summary-row span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.technician-service-summary-row strong {
+    font-size: 14px;
+    color: #172554;
+
+    text-align: right;
+
+    overflow-wrap: anywhere;
+}
+
+#technicianConfirmPrice {
+    color: #2563eb;
+}
+
+
+/* 25. İşlem Bilgilendirmesi */
+
+.technician-service-confirm-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    background-color: #eff6ff;
+
+    border: 1px solid #bfdbfe;
+    border-radius: 9px;
+
+    padding: 14px;
+    margin-bottom: 20px;
+
+    text-align: left;
+}
+
+.technician-service-confirm-notice > i {
+    color: #2563eb;
+
+    margin-top: 3px;
+
+    flex-shrink: 0;
+}
+
+.technician-service-confirm-notice p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #1d4ed8;
+}
+
+
+/* Tamamlama Bilgilendirmesi */
+
+.technician-service-confirm-modal.complete-mode
+.technician-service-confirm-notice {
+    background-color: #f0fdf4;
+
+    border-color: #bbf7d0;
+}
+
+.technician-service-confirm-modal.complete-mode
+.technician-service-confirm-notice i,
+
+.technician-service-confirm-modal.complete-mode
+.technician-service-confirm-notice p {
+    color: #15803d;
+}
+
+
+/* 26. İşlem Onay Butonları */
+
+.technician-service-confirm-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.cancel-technician-service-btn,
+.confirm-technician-service-btn {
+    flex: 1;
+
+    border: none;
+    border-radius: 9px;
+
+    padding: 13px 15px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.cancel-technician-service-btn {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.cancel-technician-service-btn:hover {
+    background-color: #e2e8f0;
+}
+
+.confirm-technician-service-btn {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.confirm-technician-service-btn:hover {
+    background-color: #1d4ed8;
+}
+
+
+/* Tamamlama Modundaki Onay Butonu */
+
+.technician-service-confirm-modal.complete-mode
+.confirm-technician-service-btn {
+    background-color: #16a34a;
+}
+
+.technician-service-confirm-modal.complete-mode
+.confirm-technician-service-btn:hover {
+    background-color: #15803d;
+}
+
+
+/* =====================================
+   RESPONSIVE TASARIM
+===================================== */
+
+
+/* 27. Küçük Masaüstü Ekranları */
+
+@media (max-width: 1200px) {
+
+    .technician-appointment-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* 28. Tablet Ekranları */
+
+@media (max-width: 992px) {
+
+    .technician-appointments-header h2 {
+        font-size: 25px;
+    }
+
+    .technician-appointment-stats {
+        gap: 15px;
+    }
+
+    .technician-appointment-stat-card {
+        padding: 20px;
+    }
+
+    .technician-appointments-toolbar,
+    .technician-appointment-card {
+        padding: 20px;
+    }
+
+}
+
+
+/* 29. Telefon Ekranları */
+
+@media (max-width: 768px) {
+
+    .technician-appointments-header h2 {
+        font-size: 23px;
+    }
+
+    .technician-appointment-stat-card {
+        padding: 18px;
+    }
+
+    .technician-appointment-stat-info h3 {
+        font-size: 26px;
+    }
+
+    .technician-appointments-toolbar,
+    .technician-appointment-card {
+        padding: 18px;
+    }
+
+    .technician-appointment-card-header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .technician-appointment-date-box {
+        width: 80px;
+        min-height: 95px;
+    }
+
+    .technician-appointment-date-box strong {
+        font-size: 29px;
+    }
+
+    .technician-appointment-service-info h3 {
+        font-size: 18px;
+    }
+
+    .technician-appointment-price h3 {
+        font-size: 24px;
+    }
+
+    .technician-appointment-detail-header,
+    .technician-appointment-detail-body {
+        padding: 20px;
+    }
+
+    .technician-appointment-detail-footer {
+        padding: 18px 20px;
+    }
+
+}
+
+
+/* 30. Küçük Telefon Ekranları */
+
+@media (max-width: 480px) {
+
+    /* Sayfa Başlığı */
+
+    .technician-appointments-header {
+        margin-bottom: 20px;
+    }
+
+    .technician-appointments-header h2 {
+        font-size: 21px;
+    }
+
+    .technician-appointments-header p {
+        font-size: 13px;
+    }
+
+
+    /* İstatistik Kartları */
+
+    .technician-appointment-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .technician-appointment-stat-card {
+        padding: 14px;
+        gap: 10px;
+
+        border-radius: 12px;
+    }
+
+    .technician-appointment-stat-icon {
+        width: 40px;
+        height: 40px;
+
+        border-radius: 9px;
+
+        font-size: 18px;
+    }
+
+    .technician-appointment-stat-info p {
+        font-size: 12px;
+    }
+
+    .technician-appointment-stat-info h3 {
+        font-size: 24px;
+    }
+
+    .technician-appointment-stat-info small {
+        font-size: 11px;
+    }
+
+
+    /* Arama Alanı */
+
+    .technician-appointments-toolbar {
+        padding: 15px;
+
+        border-radius: 12px;
+    }
+
+    .technician-appointment-search {
+        padding: 12px;
+
+        gap: 10px;
+    }
+
+    .technician-appointment-search input {
+        font-size: 16px;
+    }
+
+
+    /* Filtre Butonları */
+
+    .technician-appointment-filters {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 8px;
+    }
+
+    .technician-appointment-filter-btn {
+        min-height: 44px;
+
+        padding: 10px 8px;
+
+        font-size: 12px;
+    }
+
+    .technician-appointment-filter-btn:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .technician-appointments-toolbar-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 12px;
+    }
+
+    #technicianAppointmentResultCount {
+        font-size: 12px;
+    }
+
+    .technician-appointment-sort {
+        width: 100%;
+    }
+
+    .technician-appointment-sort select {
+        flex: 1;
+        min-width: 0;
+
+        font-size: 16px;
+    }
+
+
+    /* Randevu Kartları */
+
+    .technician-appointment-list {
+        gap: 15px;
+    }
+
+    .technician-appointment-card {
+        padding: 15px;
+
+        border-radius: 12px;
+    }
+
+    .technician-appointment-card-top {
+        padding-bottom: 15px;
+        margin-bottom: 15px;
+    }
+
+    .technician-appointment-id,
+    .technician-appointment-status {
+        font-size: 11px;
+    }
+
+    .technician-appointment-card-header {
+        display: grid;
+        grid-template-columns: 70px minmax(0, 1fr);
+
+        gap: 12px;
+    }
+
+
+    /* Tarih Kutusu */
+
+    .technician-appointment-date-box {
+        width: 70px;
+        min-height: 85px;
+
+        padding: 8px;
+
+        border-radius: 10px;
+    }
+
+    .technician-appointment-date-box strong {
+        font-size: 27px;
+    }
+
+    .technician-appointment-date-box span {
+        font-size: 10px;
+        letter-spacing: 0;
+    }
+
+    .technician-appointment-date-box small {
+        font-size: 10px;
+    }
+
+
+    /* Hizmet Bilgileri */
+
+    .technician-appointment-service-info h3 {
+        font-size: 16px;
+    }
+
+    .technician-appointment-service-info p {
+        font-size: 12px;
+    }
+
+    .technician-appointment-request-id {
+        font-size: 11px;
+    }
+
+
+    /* Hizmet Tutarı */
+
+    .technician-appointment-price {
+        grid-column: 1 / -1;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+
+        background-color: #eff6ff;
+
+        border: none;
+        border-radius: 9px;
+
+        padding: 12px;
+
+        text-align: left;
+    }
+
+    .technician-appointment-price h3 {
+        font-size: 22px;
+    }
+
+
+    /* Randevu Ek Bilgileri */
+
+    .technician-appointment-meta {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 10px;
+
+        padding: 12px;
+        margin-bottom: 15px;
+    }
+
+    .technician-appointment-meta span {
+        font-size: 12px;
+    }
+
+    .technician-appointment-card-description {
+        padding: 12px;
+        margin-bottom: 15px;
+    }
+
+    .technician-appointment-card-description h4,
+    .technician-appointment-card-description p {
+        font-size: 13px;
+    }
+
+
+    /* İşlem Butonları */
+
+    .technician-appointment-card-actions {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 10px;
+
+        padding-top: 15px;
+    }
+
+    .technician-appointment-detail-btn,
+    .technician-start-service-btn,
+    .technician-complete-service-btn,
+    .technician-detail-close-btn {
+        width: 100%;
+        min-height: 44px;
+
+        padding: 12px;
+
+        font-size: 13px;
+    }
+
+
+    /* Boş Sonuç Alanı */
+
+    .empty-technician-appointments {
+        padding: 35px 15px;
+    }
+
+    .empty-technician-appointments > i {
+        font-size: 40px;
+    }
+
+    .empty-technician-appointments h3 {
+        font-size: 18px;
+    }
+
+    .empty-technician-appointments p {
+        font-size: 13px;
+    }
+
+    .reset-technician-appointment-btn {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .technician-appointment-message {
+        font-size: 13px;
+    }
+
+
+    /* =====================================
+       MOBİL MODAL PENCERELERİ
+    ===================================== */
+
+    .technician-appointment-detail-modal,
+    .technician-service-confirm-modal {
+        padding: 10px;
+    }
+
+    .technician-appointment-detail-content,
+    .technician-service-confirm-content {
+        max-height: calc(100vh - 20px);
+        max-height: calc(100dvh - 20px);
+
+        border-radius: 14px;
+    }
+
+
+    /* Randevu Detay Penceresi */
+
+    .technician-appointment-detail-header {
+        padding: 18px 15px;
+    }
+
+    .technician-appointment-detail-header h2 {
+        font-size: 20px;
+    }
+
+    .close-technician-appointment-detail {
+        width: 44px;
+        height: 44px;
+
+        font-size: 16px;
+    }
+
+    .technician-appointment-detail-body {
+        padding: 15px;
+    }
+
+    .technician-appointment-detail-grid {
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .technician-appointment-detail-item {
+        padding: 14px;
+    }
+
+    .technician-appointment-detail-item span {
+        font-size: 12px;
+    }
+
+    .technician-appointment-detail-item strong {
+        font-size: 14px;
+    }
+
+    .technician-appointment-description,
+    .technician-appointment-address {
+        padding: 14px;
+    }
+
+    .technician-appointment-description h3,
+    .technician-appointment-address h3 {
+        font-size: 14px;
+    }
+
+    .technician-appointment-description p,
+    .technician-appointment-address p {
+        font-size: 13px;
+    }
+
+    .technician-appointment-notice {
+        padding: 12px;
+    }
+
+    .technician-appointment-notice p {
+        font-size: 12px;
+    }
+
+    .technician-appointment-detail-footer {
+        flex-direction: column;
+        align-items: stretch;
+
+        padding: 15px;
+
+        gap: 10px;
+    }
+
+
+    /* Hizmet İşlem Penceresi */
+
+    .technician-service-confirm-content {
+        padding: 25px 18px;
+    }
+
+    .technician-service-confirm-icon {
+        width: 65px;
+        height: 65px;
+
+        font-size: 27px;
+    }
+
+    #technicianServiceConfirmTitle {
+        font-size: 21px;
+    }
+
+    #technicianServiceConfirmText {
+        font-size: 13px;
+    }
+
+    .technician-service-summary-row span {
+        font-size: 12px;
+    }
+
+    .technician-service-summary-row strong {
+        font-size: 13px;
+    }
+
+    .technician-service-confirm-notice p {
+        font-size: 12px;
+    }
+
+    .technician-service-confirm-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .cancel-technician-service-btn,
+    .confirm-technician-service-btn {
+        width: 100%;
+        min-height: 44px;
+    }
+
+}
+
+
+/* 31. Çok Küçük Telefon Ekranları */
+
+@media (max-width: 360px) {
+
+    .technician-appointment-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .technician-appointment-stat-card {
+        flex-direction: row;
+        align-items: center;
+
+        gap: 15px;
+    }
+
+    .technician-appointment-stat-info {
+        flex: 1;
+    }
+
+    .technician-appointment-filters {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =====================================
+   ERİŞİLEBİLİRLİK
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .technician-appointment-stat-card:hover,
+    .technician-start-service-btn:hover,
+    .technician-complete-service-btn:hover {
+        transform: none;
+    }
+
+}
+
+/* Yaklaşan Randevu Bulunamadı */
+
+.empty-upcoming-message {
+    background-color: #f8fafc;
+    color: #64748b;
+
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+
+    padding: 25px;
+
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* =====================================
+   USTA PANELİ - DEĞERLENDİRMELER
+===================================== */
+
+.technician-reviews-container {
+    width: 100%;
+}
+
+
+/* 1. Sayfa Başlığı */
+
+.technician-reviews-header {
+    margin-bottom: 25px;
+}
+
+.technician-reviews-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #172554;
+
+    margin-bottom: 5px;
+}
+
+.technician-reviews-header p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+
+/* =====================================
+   DEĞERLENDİRME ÖZETİ
+===================================== */
+
+.technician-review-summary {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+
+    padding: 35px;
+    margin-bottom: 35px;
+
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
+}
+
+
+/* =====================================
+   ORTALAMA PUAN KARTI
+===================================== */
+
+.technician-rating-overview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border-right: 1px solid #e2e8f0;
+
+    padding: 15px 35px 15px 0;
+
+    text-align: center;
+}
+
+
+/* 2. Yıldız İkonu */
+
+.technician-rating-icon {
+    width: 70px;
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        #fffbeb,
+        #fef3c7
+    );
+
+    color: #d97706;
+
+    border: 1px solid #fde68a;
+    border-radius: 20px;
+
+    font-size: 32px;
+
+    margin-bottom: 5px;
+}
+
+
+/* 3. Ortalama Puan */
+
+#technicianAverageRating {
+    font-size: 58px;
+    font-weight: 700;
+    line-height: 1.2;
+
+    color: #172554;
+}
+
+
+/* 4. Ortalama Yıldızlar */
+
+.technician-average-stars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    color: #eab308;
+
+    font-size: 23px;
+}
+
+.technician-average-stars .fa-regular {
+    color: #cbd5e1;
+}
+
+
+/* 5. Toplam Değerlendirme Sayısı */
+
+#technicianReviewTotal {
+    font-size: 14px;
+    color: #64748b;
+}
+
+
+/* 6. Ortalama Puan Etiketi */
+
+.technician-rating-label {
+    display: inline-block;
+
+    background-color: #f1f5f9;
+    color: #475569;
+
+    border-radius: 30px;
+
+    padding: 7px 16px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.technician-rating-label.excellent {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.technician-rating-label.good {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.technician-rating-label.average {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+.technician-rating-label.poor {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+
+/* =====================================
+   YILDIZ PUANI DAĞILIMI
+===================================== */
+
+.technician-rating-distribution {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+}
+
+.technician-rating-distribution > h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #172554;
+
+    margin-bottom: 5px;
+}
+
+.technician-rating-distribution > p {
+    font-size: 13px;
+    color: #64748b;
+
+    margin-bottom: 25px;
+}
+
+
+/* 7. Yıldız Dağılım Satırları */
+
+.technician-rating-row {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) 45px 45px;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 18px;
+}
+
+.technician-rating-row:last-child {
+    margin-bottom: 0;
+}
+
+
+/* Yıldız Numarası */
+
+.technician-rating-number {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #475569;
+}
+
+.technician-rating-number i {
+    font-size: 13px;
+    color: #eab308;
+}
+
+
+/* 8. Yıldız Grafik Arka Planı */
+
+.technician-rating-track {
+    width: 100%;
+    height: 11px;
+
+    background-color: #e2e8f0;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+
+/* Yıldız Grafik Doluluk Alanı */
+
+.technician-rating-fill {
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #f59e0b,
+        #eab308
+    );
+
+    border-radius: 20px;
+
+    transition: width 0.6s ease;
+}
+
+
+/* 9. Yüzdelik Değer */
+
+.technician-rating-percent {
+    font-size: 13px;
+    font-weight: 600;
+
+    color: #475569;
+
+    text-align: right;
+}
+
+
+/* Değerlendirme Sayısı */
+
+.technician-rating-count {
+    font-size: 12px;
+    color: #64748b;
+
+    text-align: right;
+}
+
+
+/* =====================================
+   MÜŞTERİ YORUMLARI BAŞLIĞI
+===================================== */
+
+.technician-review-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.technician-review-list-header h2 {
+    font-size: 23px;
+    font-weight: 700;
+
+    color: #172554;
+
+    margin-bottom: 5px;
+}
+
+.technician-review-list-header p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+
+/* =====================================
+   FİLTRELEME VE SIRALAMA
+===================================== */
+
+.technician-review-toolbar {
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+
+/* 10. Yıldız Filtreleri */
+
+.technician-review-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+.technician-review-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    background-color: #f1f5f9;
+    color: #475569;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    padding: 11px 20px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.technician-review-filter-btn i {
+    color: #eab308;
+
+    font-size: 12px;
+}
+
+.technician-review-filter-btn:hover {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+
+/* Aktif Filtre */
+
+.technician-review-filter-btn.active {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.technician-review-filter-btn.active i {
+    color: #ffffff;
+}
+
+
+/* 11. Sonuç Sayısı ve Sıralama */
+
+.technician-review-toolbar-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    border-top: 1px solid #e2e8f0;
+
+    padding-top: 18px;
+}
+
+#technicianReviewResultCount {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.technician-review-sort {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.technician-review-sort label {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.technician-review-sort select {
+    background-color: #ffffff;
+    color: #172554;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    padding: 10px 12px;
+
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+.technician-review-sort select:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+
+/* =====================================
+   DİNAMİK DEĞERLENDİRME KARTLARI
+===================================== */
+
+.technician-review-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 20px;
+}
+
+.technician-review-card {
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+
+    padding: 25px;
+
+    transition: 0.3s;
+}
+
+.technician-review-card:hover {
+    border-color: #bfdbfe;
+
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.06);
+}
+
+
+/* =====================================
+   DEĞERLENDİRME KARTI ÜST BİLGİLERİ
+===================================== */
+
+.technician-review-card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+
+/* 12. Müşteri Avatarı */
+
+.technician-review-avatar {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #dbeafe;
+    color: #2563eb;
+
+    border: 1px solid #bfdbfe;
+    border-radius: 50%;
+
+    font-size: 19px;
+    font-weight: 700;
+
+    flex-shrink: 0;
+}
+
+
+/* Alternatif Avatar Renkleri */
+
+.technician-review-avatar.purple {
+    background-color: #ede9fe;
+    color: #7c3aed;
+
+    border-color: #ddd6fe;
+}
+
+.technician-review-avatar.green {
+    background-color: #dcfce7;
+    color: #15803d;
+
+    border-color: #bbf7d0;
+}
+
+.technician-review-avatar.orange {
+    background-color: #fef3c7;
+    color: #b45309;
+
+    border-color: #fde68a;
+}
+
+
+/* 13. Müşteri Bilgileri */
+
+.technician-review-customer-info {
+    flex: 1;
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.technician-review-customer-info h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #172554;
+
+    margin-bottom: 4px;
+}
+
+.technician-review-customer-info p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+
+/* 14. Değerlendirme Tarihi */
+
+.technician-review-date {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 12px;
+    color: #64748b;
+
+    flex-shrink: 0;
+}
+
+.technician-review-date i {
+    color: #94a3b8;
+}
+
+
+/* =====================================
+   MÜŞTERİ YILDIZ PUANI
+===================================== */
+
+.technician-review-card-rating {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 18px;
+}
+
+
+/* 15. Yıldızlar */
+
+.technician-review-stars {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    font-size: 17px;
+    color: #eab308;
+}
+
+.technician-review-stars .fa-regular {
+    color: #cbd5e1;
+}
+
+
+/* Sayısal Puan */
+
+.technician-review-score {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #fffbeb;
+    color: #b45309;
+
+    border: 1px solid #fde68a;
+    border-radius: 6px;
+
+    padding: 4px 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* =====================================
+   MÜŞTERİ YORUMU
+===================================== */
+
+.technician-review-comment {
+    background-color: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.technician-review-comment p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: #475569;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.technician-review-comment.no-comment p {
+    color: #64748b;
+
+    font-style: italic;
+}
+
+
+/* =====================================
+   DEĞERLENDİRME KARTI ALT BİLGİLERİ
+===================================== */
+
+.technician-review-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    border-top: 1px solid #e2e8f0;
+
+    padding-top: 18px;
+}
+
+
+/* 16. Doğrulanmış Hizmet Etiketi */
+
+.technician-verified-review {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    background-color: #f0fdf4;
+    color: #15803d;
+
+    border: 1px solid #bbf7d0;
+    border-radius: 30px;
+
+    padding: 7px 12px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* 17. Randevu Numarası */
+
+.technician-review-appointment-id {
+    font-size: 12px;
+    color: #64748b;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================
+   DEĞERLENDİRME BULUNAMADI ALANI
+===================================== */
+
+.empty-technician-reviews {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+
+    padding: 55px 25px;
+
+    text-align: center;
+}
+
+
+/* 18. Boş Değerlendirme İkonu */
+
+.empty-technician-review-icon {
+    width: 85px;
+    height: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #f1f5f9;
+    color: #94a3b8;
+
+    border-radius: 50%;
+
+    font-size: 38px;
+
+    margin-bottom: 10px;
+}
+
+.empty-technician-reviews h3 {
+    font-size: 21px;
+    color: #172554;
+}
+
+.empty-technician-reviews p {
+    font-size: 14px;
+    color: #64748b;
+
+    max-width: 400px;
+}
+
+
+/* 19. Filtreleri Temizleme Butonu */
+
+.reset-technician-review-btn {
+    background-color: #2563eb;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 9px;
+
+    padding: 12px 20px;
+    margin-top: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.reset-technician-review-btn:hover {
+    background-color: #1d4ed8;
+}
+
+
+/* =====================================
+   RESPONSIVE TASARIM
+===================================== */
+
+
+/* 20. Küçük Masaüstü Ekranları */
+
+@media (max-width: 1200px) {
+
+    .technician-review-summary {
+        gap: 30px;
+
+        padding: 28px;
+    }
+
+    .technician-rating-overview {
+        padding-right: 25px;
+    }
+
+    #technicianAverageRating {
+        font-size: 50px;
+    }
+
+}
+
+
+/* 21. Tablet Ekranları */
+
+@media (max-width: 992px) {
+
+    .technician-reviews-header h2 {
+        font-size: 25px;
+    }
+
+    .technician-review-summary {
+        gap: 25px;
+
+        padding: 25px;
+    }
+
+    .technician-review-toolbar,
+    .technician-review-card {
+        padding: 20px;
+    }
+
+}
+
+
+/* 22. Telefon Ekranları */
+
+@media (max-width: 768px) {
+
+    .technician-reviews-header h2 {
+        font-size: 23px;
+    }
+
+
+    /* Değerlendirme Özeti */
+
+    .technician-review-summary {
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+
+        padding: 25px;
+    }
+
+    .technician-rating-overview {
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0;
+
+        padding: 5px 0 25px;
+    }
+
+    .technician-rating-icon {
+        width: 60px;
+        height: 60px;
+
+        font-size: 27px;
+    }
+
+    #technicianAverageRating {
+        font-size: 48px;
+    }
+
+    .technician-average-stars {
+        font-size: 21px;
+    }
+
+    .technician-rating-distribution > h3 {
+        font-size: 18px;
+    }
+
+    .technician-review-list-header h2 {
+        font-size: 21px;
+    }
+
+
+    /* Filtreleme ve Kartlar */
+
+    .technician-review-toolbar,
+    .technician-review-card {
+        padding: 18px;
+    }
+
+    .technician-review-avatar {
+        width: 48px;
+        height: 48px;
+
+        font-size: 17px;
+    }
+
+}
+
+
+/* 23. Küçük Telefon Ekranları */
+
+@media (max-width: 480px) {
+
+    /* Sayfa Başlığı */
+
+    .technician-reviews-header {
+        margin-bottom: 20px;
+    }
+
+    .technician-reviews-header h2 {
+        font-size: 21px;
+    }
+
+    .technician-reviews-header p {
+        font-size: 13px;
+    }
+
+
+    /* Değerlendirme Özeti */
+
+    .technician-review-summary {
+        padding: 20px 15px;
+
+        gap: 20px;
+        margin-bottom: 25px;
+
+        border-radius: 14px;
+    }
+
+    .technician-rating-overview {
+        gap: 10px;
+
+        padding-bottom: 20px;
+    }
+
+    .technician-rating-icon {
+        width: 55px;
+        height: 55px;
+
+        font-size: 25px;
+
+        border-radius: 15px;
+    }
+
+    #technicianAverageRating {
+        font-size: 44px;
+    }
+
+    .technician-average-stars {
+        gap: 5px;
+
+        font-size: 20px;
+    }
+
+    #technicianReviewTotal {
+        font-size: 13px;
+    }
+
+    .technician-rating-label {
+        font-size: 11px;
+    }
+
+
+    /* Yıldız Dağılımı */
+
+    .technician-rating-distribution > h3 {
+        font-size: 17px;
+    }
+
+    .technician-rating-distribution > p {
+        font-size: 12px;
+
+        margin-bottom: 20px;
+    }
+
+    .technician-rating-row {
+        grid-template-columns: 30px minmax(0, 1fr) 38px 32px;
+
+        gap: 8px;
+
+        margin-bottom: 15px;
+    }
+
+    .technician-rating-number {
+        gap: 5px;
+
+        font-size: 12px;
+    }
+
+    .technician-rating-number i {
+        font-size: 11px;
+    }
+
+    .technician-rating-track {
+        height: 9px;
+    }
+
+    .technician-rating-percent,
+    .technician-rating-count {
+        font-size: 11px;
+    }
+
+
+    /* Müşteri Yorumları Başlığı */
+
+    .technician-review-list-header h2 {
+        font-size: 19px;
+    }
+
+    .technician-review-list-header p {
+        font-size: 12px;
+    }
+
+
+    /* Filtreleme Alanı */
+
+    .technician-review-toolbar {
+        padding: 15px;
+
+        border-radius: 12px;
+    }
+
+    .technician-review-filters {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        gap: 8px;
+    }
+
+    .technician-review-filter-btn {
+        min-height: 44px;
+
+        padding: 10px 8px;
+
+        font-size: 12px;
+    }
+
+    .technician-review-toolbar-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 12px;
+    }
+
+    #technicianReviewResultCount {
+        font-size: 12px;
+    }
+
+    .technician-review-sort {
+        width: 100%;
+    }
+
+    .technician-review-sort select {
+        flex: 1;
+        min-width: 0;
+
+        font-size: 16px;
+    }
+
+
+    /* Değerlendirme Kartları */
+
+    .technician-review-list {
+        gap: 15px;
+    }
+
+    .technician-review-card {
+        padding: 15px;
+
+        border-radius: 12px;
+    }
+
+    .technician-review-card-header {
+        display: grid;
+        grid-template-columns: 45px minmax(0, 1fr);
+
+        gap: 12px;
+
+        margin-bottom: 15px;
+    }
+
+    .technician-review-avatar {
+        width: 45px;
+        height: 45px;
+
+        font-size: 16px;
+    }
+
+    .technician-review-customer-info h3 {
+        font-size: 15px;
+    }
+
+    .technician-review-customer-info p {
+        font-size: 12px;
+    }
+
+    .technician-review-date {
+        grid-column: 2;
+
+        font-size: 11px;
+
+        margin-top: -5px;
+    }
+
+
+    /* Yıldız Puanı */
+
+    .technician-review-card-rating {
+        gap: 10px;
+
+        margin-bottom: 15px;
+    }
+
+    .technician-review-stars {
+        gap: 4px;
+
+        font-size: 16px;
+    }
+
+    .technician-review-score {
+        font-size: 12px;
+    }
+
+
+    /* Müşteri Yorumu */
+
+    .technician-review-comment {
+        padding: 12px;
+        margin-bottom: 15px;
+    }
+
+    .technician-review-comment p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+
+    /* Kart Alt Bilgileri */
+
+    .technician-review-card-footer {
+        align-items: flex-start;
+
+        padding-top: 15px;
+
+        gap: 10px;
+    }
+
+    .technician-verified-review {
+        font-size: 10px;
+
+        padding: 6px 10px;
+    }
+
+    .technician-review-appointment-id {
+        font-size: 11px;
+    }
+
+
+    /* Boş Sonuç Alanı */
+
+    .empty-technician-reviews {
+        padding: 35px 15px;
+    }
+
+    .empty-technician-review-icon {
+        width: 70px;
+        height: 70px;
+
+        font-size: 30px;
+    }
+
+    .empty-technician-reviews h3 {
+        font-size: 18px;
+    }
+
+    .empty-technician-reviews p {
+        font-size: 13px;
+    }
+
+    .reset-technician-review-btn {
+        width: 100%;
+        min-height: 44px;
+    }
+
+}
+
+
+/* 24. Çok Küçük Telefon Ekranları */
+
+@media (max-width: 360px) {
+
+    .technician-review-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .technician-rating-row {
+        grid-template-columns: 28px minmax(0, 1fr) 34px 28px;
+
+        gap: 5px;
+    }
+
+    .technician-review-card-footer {
+        flex-direction: column;
+    }
+
+}
+
+
+/* =====================================
+   ERİŞİLEBİLİRLİK
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .technician-rating-fill,
+    .technician-review-card,
+    .technician-review-filter-btn,
+    .reset-technician-review-btn {
+        transition: none;
+    }
+
+}
+
+
+/* =====================================
+   USTA PANELİ - PROFİLİM
+===================================== */
+
+.technician-profile-container {
+    width: 100%;
+}
+
+
+/* 1. Sayfa Başlığı */
+
+.technician-profile-header {
+    margin-bottom: 25px;
+}
+
+.technician-profile-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #172554;
+
+    margin-bottom: 5px;
+}
+
+.technician-profile-header p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+
+/* =====================================
+   PROFİL ÖZETİ
+===================================== */
+
+.technician-profile-summary {
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    margin-bottom: 30px;
+
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+}
+
+
+/* 2. Profil Kapak Alanı */
+
+.technician-profile-cover {
+    position: relative;
+
+    height: 160px;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+
+    background: linear-gradient(
+        120deg,
+        #172554,
+        #1e40af,
+        #2563eb
+    );
+
+    padding: 25px;
+
+    overflow: hidden;
+}
+
+
+/* Dekoratif Arka Plan Daireleri */
+
+.technician-profile-cover::before {
+    content: "";
+
+    position: absolute;
+    top: -100px;
+    right: 80px;
+
+    width: 280px;
+    height: 280px;
+
+    border-radius: 50%;
+
+    background-color: rgba(255, 255, 255, 0.06);
+
+    pointer-events: none;
+}
+
+.technician-profile-cover::after {
+    content: "";
+
+    position: absolute;
+    bottom: -150px;
+    right: -50px;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    background-color: rgba(255, 255, 255, 0.08);
+
+    pointer-events: none;
+}
+
+
+/* 3. Profil Kapak Etiketi */
+
+.technician-profile-cover-badge {
+    position: relative;
+    z-index: 1;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+
+    padding: 9px 16px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    backdrop-filter: blur(5px);
+}
+
+
+/* =====================================
+   PROFİL ANA BİLGİLERİ
+===================================== */
+
+.technician-profile-summary-content {
+    position: relative;
+
+    padding: 0 30px 30px;
+}
+
+.technician-profile-main-info {
+    position: relative;
+
+    display: flex;
+    align-items: flex-end;
+    gap: 22px;
+
+    margin-top: -45px;
+    margin-bottom: 30px;
+}
+
+
+/* 4. Profil Avatarı */
+
+.technician-profile-avatar {
+    width: 115px;
+    height: 115px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+
+    color: #ffffff;
+
+    border: 5px solid #ffffff;
+    border-radius: 50%;
+
+    font-size: 36px;
+    font-weight: 700;
+
+    flex-shrink: 0;
+
+    box-shadow: 0 5px 18px rgba(37, 99, 235, 0.22);
+}
+
+
+/* 5. Usta Adı ve Uzmanlık Alanı */
+
+.technician-profile-identity {
+    flex: 1;
+    min-width: 0;
+
+    padding-bottom: 3px;
+
+    overflow-wrap: anywhere;
+}
+
+.technician-profile-identity h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #172554;
+
+    margin-bottom: 5px;
+}
+
+.technician-profile-identity > p {
+    font-size: 14px;
+    color: #64748b;
+
+    margin-bottom: 12px;
+}
+
+
+/* =====================================
+   PROFİL ETİKETLERİ
+===================================== */
+
+.technician-profile-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+
+/* 6. Onaylı Usta Etiketi */
+
+.technician-profile-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    background-color: #dcfce7;
+    color: #15803d;
+
+    border: 1px solid #bbf7d0;
+    border-radius: 30px;
+
+    padding: 6px 12px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* 7. Hizmet Sağlayıcı Etiketi */
+
+.technician-profile-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    background-color: #eff6ff;
+    color: #2563eb;
+
+    border: 1px solid #dbeafe;
+    border-radius: 30px;
+
+    padding: 6px 12px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* Gelecekte Kullanılacak Onay Durumları */
+
+.technician-profile-verified.pending {
+    background-color: #fef3c7;
+    color: #b45309;
+
+    border-color: #fde68a;
+}
+
+.technician-profile-verified.rejected {
+    background-color: #fee2e2;
+    color: #dc2626;
+
+    border-color: #fecaca;
+}
+
+
+/* =====================================
+   PROFİL İSTATİSTİKLERİ
+===================================== */
+
+.technician-profile-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+
+    border-top: 1px solid #e2e8f0;
+
+    padding-top: 25px;
+}
+
+.technician-profile-stat {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    background-color: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    padding: 20px;
+
+    transition: 0.25s;
+}
+
+.technician-profile-stat:hover {
+    background-color: #ffffff;
+    border-color: #bfdbfe;
+
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.06);
+}
+
+.technician-profile-stat > div:last-child {
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 8. İstatistik İkonları */
+
+.technician-profile-stat-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    font-size: 21px;
+
+    flex-shrink: 0;
+}
+
+.technician-profile-stat-icon.blue {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.technician-profile-stat-icon.orange {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+.technician-profile-stat-icon.green {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+
+/* 9. İstatistik Metinleri */
+
+.technician-profile-stat h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #172554;
+
+    margin-bottom: 3px;
+}
+
+.technician-profile-stat p {
+    font-size: 12px;
+    color: #64748b;
+}
+
+
+/* =====================================
+   PROFİL FORM KAPSAYICILARI
+===================================== */
+
+.technician-profile-form-container {
+    background-color: #ffffff;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+
+    padding: 30px;
+    margin-bottom: 25px;
+
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.03);
+}
+
+
+/* 10. Form Başlıkları */
+
+.technician-profile-form-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+}
+
+.technician-profile-form-header h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #172554;
+
+    margin-bottom: 5px;
+}
+
+.technician-profile-form-header p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+
+/* 11. Form Başlık İkonları */
+
+.technician-profile-form-icon {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    font-size: 23px;
+
+    flex-shrink: 0;
+}
+
+.technician-profile-form-icon.blue {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.technician-profile-form-icon.purple {
+    background-color: #ede9fe;
+    color: #7c3aed;
+}
+
+.technician-profile-form-icon.orange {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+
+/* =====================================
+   FORM ALANLARI
+===================================== */
+
+.technician-profile-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+.technician-profile-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    min-width: 0;
+}
+
+
+/* Tam Genişlikte Form Alanları */
+
+.technician-profile-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* 12. Form Etiketleri */
+
+.technician-profile-form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #172554;
+}
+
+
+/* 13. Input, Select ve Textarea */
+
+.technician-profile-form-group input,
+.technician-profile-form-group select,
+.technician-profile-form-group textarea {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    background-color: #ffffff;
+    color: #172554;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+
+    padding: 14px 16px;
+
+    font-size: 14px;
+
+    transition: border-color 0.25s,
+                box-shadow 0.25s;
+}
+
+
+/* Placeholder */
+
+.technician-profile-form-group input::placeholder,
+.technician-profile-form-group textarea::placeholder {
+    color: #94a3b8;
+}
+
+
+/* Input Focus */
+
+.technician-profile-form-group input:focus,
+.technician-profile-form-group select:focus,
+.technician-profile-form-group textarea:focus {
+    outline: none;
+
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+
+/* Select Alanı */
+
+.technician-profile-form-group select {
+    cursor: pointer;
+}
+
+
+/* Textarea Alanı */
+
+.technician-profile-form-group textarea {
+    min-height: 125px;
+
+    line-height: 1.8;
+
+    resize: vertical;
+}
+
+
+/* 14. Form Açıklama Metinleri */
+
+.technician-profile-field-hint {
+    display: block;
+
+    font-size: 12px;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+
+/* =====================================
+   HAKKIMDA KARAKTER SAYACI
+===================================== */
+
+.technician-about-counter {
+    display: flex;
+    justify-content: flex-end;
+
+    font-size: 12px;
+    color: #64748b;
+}
+
+
+/* =====================================
+   BİLGİLENDİRME ALANI
+===================================== */
+
+.technician-profile-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    background-color: #eff6ff;
+
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+
+    padding: 16px;
+    margin-top: 25px;
+}
+
+.technician-profile-notice > i {
+    font-size: 16px;
+    color: #2563eb;
+
+    margin-top: 3px;
+
+    flex-shrink: 0;
+}
+
+.technician-profile-notice p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #1d4ed8;
+}
+
+
+/* =====================================
+   ŞİFRE DEĞİŞTİRME FORMU
+===================================== */
+
+.technician-password-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 22px;
+
+    max-width: 650px;
+}
+
+
+/* 15. Şifre Input Kapsayıcısı */
+
+.technician-password-wrapper {
+    position: relative;
+
+    width: 100%;
+}
+
+.technician-password-wrapper input {
+    padding-right: 55px;
+}
+
+
+/* 16. Şifre Gösterme Butonu */
+
+.technician-password-toggle {
+    position: absolute;
+
+    top: 50%;
+    right: 6px;
+
+    transform: translateY(-50%);
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: transparent;
+    color: #64748b;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 16px;
+
+    transition: 0.25s;
+}
+
+.technician-password-toggle:hover {
+    background-color: #eff6ff;
+    color: #2563eb;
+}
+
+.technician-password-toggle[aria-pressed="true"] {
+    color: #2563eb;
+}
+
+
+/* =====================================
+   FORM İŞLEM MESAJLARI
+===================================== */
+
+.technician-profile-message {
+    font-size: 13px;
+    line-height: 1.7;
+
+    border-radius: 10px;
+
+    margin-top: 20px;
+}
+
+.technician-profile-message:empty {
+    display: none;
+}
+
+
+/* 17. Başarılı İşlem */
+
+.technician-profile-message.success {
+    background-color: #dcfce7;
+    color: #15803d;
+
+    border: 1px solid #bbf7d0;
+
+    padding: 15px;
+}
+
+
+/* 18. Hatalı İşlem */
+
+.technician-profile-message.error {
+    background-color: #fee2e2;
+    color: #dc2626;
+
+    border: 1px solid #fecaca;
+
+    padding: 15px;
+}
+
+
+/* =====================================
+   FORM KAYDETME BUTONLARI
+===================================== */
+
+.technician-profile-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    border-top: 1px solid #e2e8f0;
+
+    padding-top: 22px;
+    margin-top: 25px;
+}
+
+
+/* 19. Kaydet Butonu */
+
+.save-technician-profile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background-color: #2563eb;
+    color: #ffffff;
+
+    border: 1px solid #2563eb;
+    border-radius: 10px;
+
+    padding: 13px 25px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.25s;
+}
+
+.save-technician-profile-btn:hover:not(:disabled) {
+    background-color: #1d4ed8;
+
+    border-color: #1d4ed8;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
+}
+
+.save-technician-profile-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.save-technician-profile-btn:disabled {
+    background-color: #e2e8f0;
+    color: #64748b;
+
+    border-color: #cbd5e1;
+
+    cursor: not-allowed;
+
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* =====================================
+   RESPONSIVE TASARIM
+===================================== */
+
+
+/* 20. Küçük Masaüstü Ekranları */
+
+@media (max-width: 1200px) {
+
+    .technician-profile-stats {
+        gap: 12px;
+    }
+
+    .technician-profile-stat {
+        padding: 16px;
+
+        gap: 12px;
+    }
+
+    .technician-profile-stat-icon {
+        width: 42px;
+        height: 42px;
+
+        font-size: 18px;
+    }
+
+    .technician-profile-stat h3 {
+        font-size: 20px;
+    }
+
+}
+
+
+/* 21. Tablet Ekranları */
+
+@media (max-width: 992px) {
+
+    .technician-profile-header h2 {
+        font-size: 25px;
+    }
+
+    .technician-profile-cover {
+        height: 145px;
+    }
+
+    .technician-profile-summary-content {
+        padding: 0 25px 25px;
+    }
+
+    .technician-profile-form-container {
+        padding: 25px;
+    }
+
+    .technician-profile-form-grid {
+        gap: 20px;
+    }
+
+}
+
+
+/* 22. Telefon Ekranları */
+
+@media (max-width: 768px) {
+
+    .technician-profile-header h2 {
+        font-size: 23px;
+    }
+
+
+    /* Profil Kapak Alanı */
+
+    .technician-profile-cover {
+        height: 130px;
+
+        padding: 20px;
+    }
+
+    .technician-profile-summary-content {
+        padding: 0 20px 20px;
+    }
+
+
+    /* Profil Bilgileri */
+
+    .technician-profile-main-info {
+        gap: 18px;
+
+        margin-top: -35px;
+    }
+
+    .technician-profile-avatar {
+        width: 100px;
+        height: 100px;
+
+        font-size: 30px;
+    }
+
+    .technician-profile-identity h2 {
+        font-size: 22px;
+    }
+
+    .technician-profile-identity > p {
+        font-size: 13px;
+    }
+
+
+    /* Profil İstatistikleri */
+
+    .technician-profile-stat {
+        flex-direction: column;
+        align-items: center;
+
+        gap: 10px;
+
+        text-align: center;
+    }
+
+
+    /* Form Alanları */
+
+    .technician-profile-form-container {
+        padding: 20px;
+    }
+
+    .technician-profile-form-header h3 {
+        font-size: 18px;
+    }
+
+    .technician-profile-form-icon {
+        width: 48px;
+        height: 48px;
+
+        font-size: 20px;
+    }
+
+    .technician-profile-form-grid {
+        gap: 18px;
+    }
+
+}
+
+
+/* 23. Küçük Telefon Ekranları */
+
+@media (max-width: 480px) {
+
+    /* Sayfa Başlığı */
+
+    .technician-profile-header {
+        margin-bottom: 20px;
+    }
+
+    .technician-profile-header h2 {
+        font-size: 21px;
+    }
+
+    .technician-profile-header p {
+        font-size: 13px;
+    }
+
+
+    /* Profil Özeti */
+
+    .technician-profile-summary {
+        border-radius: 14px;
+
+        margin-bottom: 20px;
+    }
+
+
+    /* Profil Kapak Alanı */
+
+    .technician-profile-cover {
+        height: 115px;
+
+        padding: 15px;
+    }
+
+    .technician-profile-cover-badge {
+        font-size: 11px;
+
+        padding: 7px 12px;
+    }
+
+    .technician-profile-summary-content {
+        padding: 0 15px 20px;
+    }
+
+
+    /* Profil Ana Bilgileri */
+
+    .technician-profile-main-info {
+        flex-direction: column;
+        align-items: center;
+
+        gap: 12px;
+
+        margin-top: -40px;
+        margin-bottom: 22px;
+
+        text-align: center;
+    }
+
+    .technician-profile-avatar {
+        width: 95px;
+        height: 95px;
+
+        font-size: 30px;
+
+        border-width: 4px;
+    }
+
+    .technician-profile-identity {
+        width: 100%;
+
+        padding-bottom: 0;
+    }
+
+    .technician-profile-identity h2 {
+        font-size: 21px;
+    }
+
+    .technician-profile-identity > p {
+        font-size: 13px;
+    }
+
+
+    /* Profil Etiketleri */
+
+    .technician-profile-badges {
+        justify-content: center;
+
+        gap: 7px;
+    }
+
+    .technician-profile-verified,
+    .technician-profile-role {
+        font-size: 10px;
+
+        padding: 6px 10px;
+    }
+
+
+    /* Profil İstatistikleri */
+
+    .technician-profile-stats {
+        grid-template-columns: 1fr;
+
+        gap: 10px;
+
+        padding-top: 18px;
+    }
+
+    .technician-profile-stat {
+        flex-direction: row;
+        align-items: center;
+
+        gap: 15px;
+
+        padding: 14px;
+
+        text-align: left;
+    }
+
+    .technician-profile-stat-icon {
+        width: 42px;
+        height: 42px;
+
+        font-size: 18px;
+    }
+
+    .technician-profile-stat h3 {
+        font-size: 19px;
+    }
+
+    .technician-profile-stat p {
+        font-size: 11px;
+    }
+
+
+    /* Profil Form Kapsayıcısı */
+
+    .technician-profile-form-container {
+        padding: 16px;
+
+        border-radius: 12px;
+
+        margin-bottom: 20px;
+    }
+
+    .technician-profile-form-header {
+        align-items: flex-start;
+
+        gap: 12px;
+
+        padding-bottom: 18px;
+        margin-bottom: 20px;
+    }
+
+    .technician-profile-form-icon {
+        width: 42px;
+        height: 42px;
+
+        border-radius: 10px;
+
+        font-size: 18px;
+    }
+
+    .technician-profile-form-header h3 {
+        font-size: 17px;
+    }
+
+    .technician-profile-form-header p {
+        font-size: 12px;
+    }
+
+
+    /* Form Alanları */
+
+    .technician-profile-form-grid {
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+    }
+
+    .technician-profile-form-group {
+        gap: 7px;
+    }
+
+    .technician-profile-form-group label {
+        font-size: 13px;
+    }
+
+    .technician-profile-form-group input,
+    .technician-profile-form-group select,
+    .technician-profile-form-group textarea {
+        font-size: 16px;
+
+        padding: 12px 14px;
+    }
+
+    .technician-profile-form-group textarea {
+        min-height: 110px;
+    }
+
+    .technician-profile-field-hint {
+        font-size: 11px;
+    }
+
+
+    /* Şifre Alanları */
+
+    .technician-password-fields {
+        gap: 18px;
+    }
+
+    .technician-password-wrapper input {
+        padding-right: 55px;
+    }
+
+    .technician-password-toggle {
+        width: 44px;
+        height: 44px;
+    }
+
+
+    /* Bilgilendirme Alanı */
+
+    .technician-profile-notice {
+        padding: 12px;
+
+        gap: 9px;
+        margin-top: 20px;
+    }
+
+    .technician-profile-notice > i {
+        font-size: 14px;
+    }
+
+    .technician-profile-notice p {
+        font-size: 12px;
+    }
+
+
+    /* Form İşlem Mesajları */
+
+    .technician-profile-message {
+        font-size: 12px;
+    }
+
+
+    /* Form İşlem Butonları */
+
+    .technician-profile-form-actions {
+        padding-top: 18px;
+        margin-top: 20px;
+    }
+
+    .save-technician-profile-btn {
+        width: 100%;
+        min-height: 44px;
+
+        padding: 13px;
+
+        font-size: 13px;
+    }
+
+}
+
+
+/* 24. Çok Küçük Telefon Ekranları */
+
+@media (max-width: 360px) {
+
+    .technician-profile-badges {
+        flex-direction: column;
+    }
+
+    .technician-profile-form-container {
+        padding: 14px;
+    }
+
+    .technician-profile-identity h2 {
+        font-size: 19px;
+    }
+
+}
+
+
+/* =====================================
+   ERİŞİLEBİLİRLİK
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .technician-profile-stat,
+    .technician-profile-form-group input,
+    .technician-profile-form-group select,
+    .technician-profile-form-group textarea,
+    .technician-password-toggle,
+    .save-technician-profile-btn {
+        transition: none;
+    }
+
+    .save-technician-profile-btn:hover {
+        transform: none;
+    }
+
+}

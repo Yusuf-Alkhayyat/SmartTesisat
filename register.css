@@ -1,0 +1,482 @@
+/* Genel Ayarlar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fb;
+    color: #172554;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+
+/* Kayıt Sayfası Yerleşimi */
+.register-container {
+    display: grid;
+    grid-template-columns: 40% 60%;
+    min-height: 100vh;
+}
+
+.register-left {
+    background: linear-gradient(135deg, #172554, #1d4ed8);
+    color: #ffffff;
+    padding: 50px 10%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.register-right {
+    background-color: #ffffff;
+    padding: 50px 10%;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.register-form-wrapper {
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+
+/* Logo Tasarımı */
+.register-logo {
+    font-size: 32px;
+    font-weight: 800;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.register-logo span {
+    color: #60a5fa;
+}
+
+.register-illustration {
+    width: 160px;
+    height: 160px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 70px;
+    color: #93c5fd;
+    margin: 0 auto 30px;
+}
+
+.register-intro {
+    margin: 35px 0;
+}
+
+.register-intro h2 {
+    font-size: 36px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.register-intro p {
+    font-size: 17px;
+    color: #bfdbfe;
+    line-height: 1.8;
+}
+
+.register-benefits {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.register-benefits li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    margin-bottom: 16px;
+}
+
+.register-benefits i {
+    color: #93c5fd;
+    font-size: 20px;
+}
+
+.register-copyright {
+    font-size: 14px;
+    color: #bfdbfe;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 20px;
+}
+
+
+/* Hesap Türü Seçimi */
+.role-selection {
+    margin-bottom: 30px;
+}
+
+.role-selection h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #172554;
+    margin-bottom: 15px;
+}
+
+.role-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.role-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 25px 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    background-color: #ffffff;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.role-card i {
+    width: 60px;
+    height: 60px;
+    background-color: #eff6ff;
+    color: #2563eb;
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 26px;
+}
+
+.role-card span {
+    font-size: 18px;
+    font-weight: 700;
+    color: #172554;
+}
+
+.role-card small {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.role-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.role-card:focus-within {
+    outline-offset: 3px;
+}
+
+.role-card:has(input:checked) {
+    border-color: #2563eb;
+    background-color: #eff6ff;
+}
+
+.role-card:has(input:checked) i {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+
+.back-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 35px;
+    transition: 0.3s;
+}
+
+.back-home:hover {
+    color: #2563eb;
+}
+
+.register-form-wrapper h1 {
+    font-size: 36px;
+    font-weight: 800;
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.register-form-wrapper > p {
+    font-size: 16px;
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #172554;
+    margin-bottom: 8px;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background-color: #ffffff;
+    transition: 0.3s;
+}
+
+.input-wrapper > i {
+    color: #94a3b8;
+    font-size: 17px;
+}
+
+.input-wrapper input, .input-wrapper select {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+    font-family: inherit;
+    color: #172554;
+}
+
+.input-wrapper:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.input-wrapper:focus-within > i {
+    color: #2563eb;
+}
+
+.toggle-password {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 17px;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.toggle-password:hover {
+    color: #2563eb;
+}
+
+.password-hint {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 6px;
+}
+
+.password-error {
+    display: block;
+    font-size: 13px;
+    color: #dc2626;
+    margin-top: 6px;
+}
+
+/* Ustalara Özel Alanlar */
+.technician-fields {
+    display: none;
+    background-color: #f5f7fb;
+    padding: 25px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+
+.technician-fields.active {
+    display: block;
+}
+
+.approval-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background-color: #dbeafe;
+    padding: 15px;
+    border-radius: 10px;
+    color: #1d4ed8;
+}
+
+.approval-notice i {
+    font-size: 20px;
+    margin-top: 3px;
+}
+
+.approval-notice p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Kullanım Koşulları */
+.terms-group {
+    margin: 25px 0;
+}
+
+.terms-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.terms-label input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: #2563eb;
+    margin-top: 3px;
+}
+
+.terms-label a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.terms-label a:hover {
+    text-decoration: underline;
+}
+
+/* Kayıt Butonu */
+.register-submit {
+    width: 100%;
+    padding: 16px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    transition: 0.3s;
+}
+
+.register-submit:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+}
+
+.register-form-wrapper .login-text {
+    text-align: center;
+    font-size: 15px;
+    color: #64748b;
+    margin-top: 30px;
+    margin-bottom: 0;
+}
+
+.login-text a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.login-text a:hover {
+    text-decoration: underline;
+}
+
+/* Kayıt Sayfası - Responsive */
+@media (max-width: 900px) {
+
+    .register-container {
+        grid-template-columns: 1fr;
+    }
+
+    .register-left {
+        display: none;
+    }
+
+    .register-right {
+        min-height: 100vh;
+        padding: 40px 6%;
+    }
+
+    .register-form-wrapper h1 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .register-right {
+        padding: 25px 5%;
+    }
+
+    .register-form-wrapper h1 {
+        font-size: 28px;
+    }
+
+    .role-options {
+        gap: 10px;
+    }
+
+    .role-card {
+        padding: 20px 10px;
+    }
+
+    .role-card i {
+        width: 45px;
+        height: 45px;
+        font-size: 22px;
+    }
+
+    .role-card span {
+        font-size: 16px;
+    }
+
+    .role-card small {
+        font-size: 11px;
+    }
+
+    .input-wrapper {
+        padding: 12px;
+    }
+
+    .technician-fields {
+        padding: 15px;
+    }
+
+    .register-submit {
+        font-size: 16px;
+    }
+}
